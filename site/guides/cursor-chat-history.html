@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursor chat history: where it lives and what's in it | ranwhat</title>
+<title>Cursor chat history (Grok Build): where it lives | ranwhat</title>
 <meta name="description" content="Cursor keeps every editor chat in one SQLite file, state.vscdb, and the CLI in ~/.cursor/chats. The path per OS, what the tables hold, and how to read it safely.">
 <link rel="canonical" href="https://ranwhat.com/guides/cursor-chat-history">
 <meta name="ai-summary" content="Cursor keeps every editor chat in one SQLite file, state.vscdb, and the CLI in ~/.cursor/chats. The path per OS, what the tables hold, and how to read it safely.">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ranwhat">
 <meta property="og:url" content="https://ranwhat.com/guides/cursor-chat-history">
-<meta property="og:title" content="Cursor chat history: where it lives and what&#x27;s in it | ranwhat">
+<meta property="og:title" content="Cursor chat history (Grok Build): where it lives | ranwhat">
 <meta property="og:description" content="Cursor keeps every editor chat in one SQLite file, state.vscdb, and the CLI in ~/.cursor/chats. The path per OS, what the tables hold, and how to read it safely.">
 <meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
 <meta property="og:image:width" content="1200">
@@ -29,14 +29,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ranwhatcom">
 <meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
-<meta name="twitter:title" content="Cursor chat history: where it lives and what&#x27;s in it | ranwhat">
+<meta name="twitter:title" content="Cursor chat history (Grok Build): where it lives | ranwhat">
 <meta name="twitter:description" content="Cursor keeps every editor chat in one SQLite file, state.vscdb, and the CLI in ~/.cursor/chats. The path per OS, what the tables hold, and how to read it safely.">
 <link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script src="/theme.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/cursor-chat-history#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Where Cursor stores your chat and agent history","description":"Cursor keeps every editor chat in one SQLite file, state.vscdb, and the CLI in ~/.cursor/chats. The path per OS, what the tables hold, and how to read it safely.","datePublished":"2026-11-16","dateModified":"2026-12-02","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/cursor-chat-history","about":[{"@type":"Thing","name":"Cursor"},{"@type":"Thing","name":"Chat history"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Cursor chat history","item":"https://ranwhat.com/guides/cursor-chat-history"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/cursor-chat-history#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Where Cursor, now Grok Build, stores your chat and agent history","description":"Cursor keeps every editor chat in one SQLite file, state.vscdb, and the CLI in ~/.cursor/chats. The path per OS, what the tables hold, and how to read it safely.","datePublished":"2026-11-16","dateModified":"2026-12-02","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/cursor-chat-history","about":[{"@type":"Thing","name":"Cursor"},{"@type":"Thing","name":"Chat history"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Cursor chat history","item":"https://ranwhat.com/guides/cursor-chat-history"}]}]}</script>
 </head>
 <body class="in-guides">
 <header>
@@ -89,6 +89,8 @@
     <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
     <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
     <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
     <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
     <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
     <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
@@ -115,7 +117,7 @@
 <section class="hero pagehead">
   <div class="shell">
     <p class="eyebrow">Part of the <a href="/guides/ai-coding-agent-security">AI coding agent security checklist</a></p>
-    <h1>Where Cursor stores your chat and agent history</h1>
+    <h1>Where Cursor, now Grok Build, stores your chat and agent history</h1>
     <p class="lede">
       The chat where Cursor's agent ran that migration is gone from the sidebar, and you want to know exactly what it did. It is still on your disk: Cursor keeps every editor chat, with each tool call and its result, in one SQLite database. Cursor publishes no storage format, so this is what ranwhat's reader found in it, with the caveats.
     </p>
@@ -360,6 +362,8 @@ rm -r ~/cursor-copy</pre></div>
           <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
           <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
           <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
           <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
           <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
           <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
