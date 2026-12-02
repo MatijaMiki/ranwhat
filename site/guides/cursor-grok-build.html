@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor is now Grok Build: where your chats are | ranwhat</title>
+<meta name="description" content="Cursor became Grok Build on 30 November 2026. What changed, why the chat database is still in a folder named Cursor, and how the terminal UI differs.">
+<link rel="canonical" href="https://ranwhat.com/guides/cursor-grok-build">
+<meta name="ai-summary" content="Cursor became Grok Build on 30 November 2026. What changed, why the chat database is still in a folder named Cursor, and how the terminal UI differs.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/cursor-grok-build.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="og:url" content="https://ranwhat.com/guides/cursor-grok-build">
+<meta property="og:title" content="Cursor is now Grok Build: where your chats are | ranwhat">
+<meta property="og:description" content="Cursor became Grok Build on 30 November 2026. What changed, why the chat database is still in a folder named Cursor, and how the terminal UI differs.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Cursor is now Grok Build: where your chats are | ranwhat">
+<meta name="twitter:description" content="Cursor became Grok Build on 30 November 2026. What changed, why the chat database is still in a folder named Cursor, and how the terminal UI differs.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/cursor-grok-build#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Cursor is now Grok Build: where your chats and data are","description":"Cursor became Grok Build on 30 November 2026. What changed, why the chat database is still in a folder named Cursor, and how the terminal UI differs.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/cursor-grok-build","about":[{"@type":"Thing","name":"Grok Build"},{"@type":"Thing","name":"Cursor"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Cursor is now Grok Build","item":"https://ranwhat.com/guides/cursor-grok-build"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Cursor is now Grok Build</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of <a href="/guides/cursor-chat-history">Cursor chat history</a></p>
+    <h1>Cursor is now Grok Build: where your chats and data are</h1>
+    <p class="lede">
+      Cursor was <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">renamed Grok Build</a> on 30 November 2026. The desktop app you knew as Cursor is now the Grok Build desktop app. If you are looking for your chats, on the Mac we checked they had not moved: they are still in a folder called <span class="icode">Cursor</span>.
+    </p>
+    <p class="mono" style="margin:18px 0 0;font-size:12px;color:var(--faint)">
+      The rename details come from the announcement. Paths were checked on one Mac with Grok Build 3.32.24; Windows and Linux were not checked. Published <time datetime="2026-12-02">2 December 2026</time>.
+    </p>
+  </div>
+</section>
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Names</div>
+    <div>
+      <h2>Is Grok Build the same as Cursor?</h2>
+      <p class="lede">
+        The desktop app is. Grok Build now names two products, and the difference matters when you go looking for files.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Desktop app</span>
+          <span class="v">Formerly Cursor. The announcement says the IDE, your agent sessions and third-party models work as before. A rewritten Agents Window is in open beta.</span></div>
+        <div class="row"><span class="k">Terminal UI</span>
+          <span class="v">xAI's coding CLI, already called Grok Build. It keeps its interface and now runs a new version of Cursor's agent harness.</span></div>
+        <div class="row"><span class="k">Grok Bot</span>
+          <span class="v">A different product that runs in xAI's cloud.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Chats</div>
+    <div>
+      <h2>Where are my Cursor chats after the rename?</h2>
+      <p class="lede">
+        On our Mac, in the same place as before: <span class="icode">~/Library/Application Support/Cursor/User/globalStorage/state.vscdb</span>.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">App file</span>
+          <span class="v"><span class="icode">Grok Build.app</span> in Applications</span></div>
+        <div class="row"><span class="k">Name inside</span>
+          <span class="v">The app's own metadata still says <span class="icode">Cursor</span>, and its dot folder is still <span class="icode">.cursor</span></span></div>
+        <div class="row"><span class="k">Chat database</span>
+          <span class="v"><span class="icode">state.vscdb</span>, in the <span class="icode">Cursor</span> data folder</span></div>
+        <div class="row"><span class="k">Chat list</span>
+          <span class="v">A <span class="icode">composerHeaders</span> table, with an <span class="icode">isArchived</span> column. The older <span class="icode">ItemTable</span> row <span class="icode">composer.composerHeaders</span> was not there</span></div>
+        <div class="row"><span class="k">Search index</span>
+          <span class="v">A <span class="icode">conversation-search.db</span> file next to the database</span></div>
+      </div>
+      <p style="margin-top:18px">
+        Scripts that read the old chat list row will find nothing on a build like this one. <a href="/guides/cursor-archived-chats">Cursor archived chats</a> has a query for both layouts.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Tools</div>
+    <div>
+      <h2>What changes for integrations and scripts?</h2>
+      <p class="lede">
+        One dated change: from 7 December 2026, tag <b>@Build</b> instead of <b>@Cursor</b> in Slack, GitHub, Linear, Jira and other apps.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Command line and API</span>
+          <span class="v">The announcement says automations that call <span class="icode">agent</span> keep working as written.</span></div>
+        <div class="row"><span class="k">From the Cursor CLI</span>
+          <span class="v">The terminal UI adds third-party models, workflows, dynamic memory and remote control, according to the announcement.</span></div>
+        <div class="row"><span class="k">From Claude Code or Codex</span>
+          <span class="v">In the terminal UI, <span class="icode">/import-claude</span> brings over Claude Code settings, and <span class="icode">/resume-claude</span> or <span class="icode">/resume-codex</span> picks up earlier sessions.</span></div>
+        <div class="row"><span class="k">Your own rules</span>
+          <span class="v">Search your CI files, bots and documentation for <b>@Cursor</b> before the 7th.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Terminal</div>
+    <div>
+      <h2>Does the Grok Build terminal UI use the same history?</h2>
+      <p class="lede">
+        No. Its documentation puts terminal sessions under <span class="icode">~/.grok/sessions/</span>, separate from the desktop app's database.
+      </p>
+      <p style="margin-top:18px">
+        So a chat from the desktop app is not a file in <span class="icode">~/.grok</span>, and the other way round. <a href="/guides/grok-build-session-history">Grok Build session history</a> covers listing, exporting and deleting terminal sessions.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">05 / Check</div>
+    <div>
+      <h2>How do I see what the agent ran, under either name?</h2>
+      <p class="lede">
+        ranwhat reads both, read-only, under their two source ids: <span class="icode">cursor</span> for the desktop app and <span class="icode">grok</span> for the terminal UI.
+      </p>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-desktop">uvx ranwhat watch --source cursor</span>
+          <button class="copy" data-copy="#cmd-desktop">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-tui">uvx ranwhat watch --source grok</span>
+          <button class="copy" data-copy="#cmd-tui">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <p style="margin-top:18px">
+        The ids did not change with the rename. The terminal reader was built from the Grok Build source code and has not been checked against a real install.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3" id="questions">
+  <div class="shell band split">
+    <div class="marginal">06 / Questions</div>
+    <div>
+      <h2>Common questions about the Cursor rename</h2>
+      <div class="faqs">
+        <div class="faq"><h3>When was Cursor renamed to Grok Build?</h3><p>It was announced on 30 November 2026 on the Cursor forum, which says names and links there may shift as the branding changes.</p></div>
+        <div class="faq"><h3>Do I have to move my settings or projects?</h3><p>The announcement asks for no migration of the desktop app, and on our Mac the data folders kept their Cursor names. Do not rename them yourself.</p></div>
+        <div class="faq"><h3>Is the Cursor IDE gone?</h3><p>No. The announcement says the core app experience is unchanged, IDE included.</p></div>
+        <div class="faq"><h3>Can I still search for Cursor help?</h3><p>Yes, and you will often need to: forum threads, setting keys such as cursor.worktreeMaxCount and file paths still use the Cursor name.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">Sources</div>
+    <div>
+      <h2>Sources</h2>
+      <ul class="follow">
+        <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Cursor forum: Cursor is now Grok Build<span>the announcement, 30 November 2026</span></a></li>
+        <li><a href="https://docs.grok.com/build/features/sessions">Grok Build docs: sessions<span>where the terminal UI saves conversations</span></a></li>
+        <li><a href="https://docs.grok.com/build/agents-window/configuration/worktrees">Grok Build docs: worktrees<span>the cursor.* setting names</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/sources/grok.py">ranwhat source: grok.py<span>the files the terminal reader opens</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/grok-build-session-history">Grok Build session history<span>the terminal UI's sessions</span></a></li>
+        <li><a href="/guides/cursor-archived-chats">Cursor archived chats<span>view, unarchive and delete</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">Security checklist<span>the whole list, in order</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
