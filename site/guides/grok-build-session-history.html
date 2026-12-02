@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok Build session history: find, export, delete | ranwhat</title>
+<meta name="description" content="The Grok Build terminal UI saves sessions in ~/.grok/sessions. Commands to list, search, resume, export and delete them, and which files hold your output.">
+<link rel="canonical" href="https://ranwhat.com/guides/grok-build-session-history">
+<meta name="ai-summary" content="The Grok Build terminal UI saves sessions in ~/.grok/sessions. Commands to list, search, resume, export and delete them, and which files hold your output.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/grok-build-session-history.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="og:url" content="https://ranwhat.com/guides/grok-build-session-history">
+<meta property="og:title" content="Grok Build session history: find, export, delete | ranwhat">
+<meta property="og:description" content="The Grok Build terminal UI saves sessions in ~/.grok/sessions. Commands to list, search, resume, export and delete them, and which files hold your output.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Grok Build session history: find, export, delete | ranwhat">
+<meta name="twitter:description" content="The Grok Build terminal UI saves sessions in ~/.grok/sessions. Commands to list, search, resume, export and delete them, and which files hold your output.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/grok-build-session-history#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Grok Build session history: find, resume, export and delete","description":"The Grok Build terminal UI saves sessions in ~/.grok/sessions. Commands to list, search, resume, export and delete them, and which files hold your output.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/grok-build-session-history","about":[{"@type":"Thing","name":"Grok Build"},{"@type":"Thing","name":"Session history"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Grok Build session history","item":"https://ranwhat.com/guides/grok-build-session-history"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Grok Build session history</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of <a href="/guides/cursor-chat-history">Cursor chat history</a></p>
+    <h1>Grok Build session history: find, resume, export and delete</h1>
+    <p class="lede">
+      The Grok Build terminal UI saves every conversation to disk: prompts, responses, tool calls and file snapshots. This page is about that terminal tool. For the desktop app, formerly Cursor, see <a href="/guides/cursor-grok-build">where your Cursor chats are</a>.
+    </p>
+    <p class="mono" style="margin:18px 0 0;font-size:12px;color:var(--faint)">
+      Commands come from the Grok Build documentation. File names come from ranwhat's reader, built from the Grok Build source (commit 2bdd1d6a) and not checked against a real install. Published <time datetime="2026-12-02">2 December 2026</time>.
+    </p>
+  </div>
+</section>
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Where</div>
+    <div>
+      <h2>Where does Grok Build save session history?</h2>
+      <p class="lede">
+        Under <span class="icode">~/.grok/sessions/</span>, grouped by the directory you worked in. <span class="icode">GROK_HOME</span> moves the <span class="icode">~/.grok</span> folder.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">updates.jsonl</span>
+          <span class="v">The transcript, including tool calls and their results</span></div>
+        <div class="row"><span class="k">chat_history.jsonl</span>
+          <span class="v">The conversation, used as the transcript when the file above is missing</span></div>
+        <div class="row"><span class="k">summary.json</span>
+          <span class="v">The session id and the working directory</span></div>
+        <div class="row"><span class="k">terminal/</span>
+          <span class="v">Full output of commands, one plain-text file per call</span></div>
+        <div class="row"><span class="k">compaction/</span>
+          <span class="v">Turns that compaction dropped from the context, tool output included</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Find</div>
+    <div>
+      <h2>How do I find and resume an old Grok Build session?</h2>
+      <p class="lede">
+        Type <span class="icode">/resume</span> inside the terminal UI for recent sessions in the current workspace, or use the commands below.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>grok sessions list              <span class="c-mut"># recent sessions for this directory</span>
+grok sessions search "migrate"  <span class="c-mut"># titles and prompts</span>
+grok -c                         <span class="c-mut"># continue the most recent</span>
+grok --resume &lt;session-id&gt;      <span class="c-mut"># a specific one</span></pre></div>
+      </div>
+      <p style="margin-top:18px">
+        If a session seems to be missing, change into the project folder you ran it from: the list is per directory. Add <span class="icode">--fork-session</span> when resuming to branch off and leave the original as it was.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Export</div>
+    <div>
+      <h2>How do I export a Grok Build session?</h2>
+      <p class="lede">
+        Run <span class="icode">grok export &lt;id&gt; [file]</span> to write the transcript as Markdown, or add <span class="icode">--clipboard</span> to copy it.
+      </p>
+      <p style="margin-top:18px">
+        Read an export before you share it. A transcript can contain whatever the agent read, including configuration files and keys.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Delete</div>
+    <div>
+      <h2>How do I delete a Grok Build session?</h2>
+      <p class="lede">
+        Run <span class="icode">grok sessions delete &lt;id&gt;</span>. The documentation describes it as permanent.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Delete</span>
+          <span class="v"><span class="icode">grok sessions delete &lt;id&gt;</span> removes the session for good, so export first if you may need it</span></div>
+        <div class="row"><span class="k">Rewind</span>
+          <span class="v"><span class="icode">/rewind</span> cuts the conversation back to an earlier prompt. It does not undo file changes</span></div>
+        <div class="row"><span class="k">Compact</span>
+          <span class="v"><span class="icode">/compact</span> shortens the context the model sees. It is not a way to remove something sensitive</span></div>
+      </div>
+      <p style="margin-top:18px">
+        The sessions documentation names no automatic expiry. If a key appeared in a session, <a href="/guides/rotate-leaked-api-key-ai-agent">rotate it at the provider</a>; deleting the session does not undo that it was exposed.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">05 / Ran</div>
+    <div>
+      <h2>How do I check what Grok Build ran on my machine?</h2>
+      <p class="lede">
+        <span class="icode">uvx ranwhat watch --source grok</span> reads the session folders and lists the risky calls, without writing to them.
+      </p>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-watch">uvx ranwhat watch --source grok</span>
+          <button class="copy" data-copy="#cmd-watch">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <p style="margin-top:18px">
+        To look for credentials left in those sessions, run <span class="icode">uvx ranwhat clean --source grok</span>. Commands you typed yourself with <span class="icode">!</span> are recorded too, and are shown as run by you.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3" id="questions">
+  <div class="shell band split">
+    <div class="marginal">06 / Questions</div>
+    <div>
+      <h2>Common questions about Grok Build sessions</h2>
+      <div class="faqs">
+        <div class="faq"><h3>Is Grok Build history the same as Cursor chat history?</h3><p>No. The desktop app that used to be Cursor keeps chats in its own SQLite database. The terminal UI uses ~/.grok/sessions.</p></div>
+        <div class="faq"><h3>Do headless runs save sessions?</h3><p>Yes. The documentation says sessions work the same in the terminal UI, headless mode and over ACP.</p></div>
+        <div class="faq"><h3>Is the community grok-cli the same thing?</h3><p>No. It shares the ~/.grok folder name but keeps a grok.db file. This page is about xAI's Grok Build.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">Sources</div>
+    <div>
+      <h2>Sources</h2>
+      <ul class="follow">
+        <li><a href="https://docs.grok.com/build/features/sessions">Grok Build docs: sessions<span>resume, search, export, delete and rewind</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/sources/grok.py">ranwhat source: grok.py<span>the session files and the commit they were read from</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build<span>the desktop app and its data</span></a></li>
+        <li><a href="/guides/ai-coding-agent-history-locations">Where AI coding agents keep history<span>every other agent's store</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">Security checklist<span>the whole list, in order</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
