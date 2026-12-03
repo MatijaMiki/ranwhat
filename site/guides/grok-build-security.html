@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok Build security: permissions and sandbox settings | ranwhat</title>
+<meta name="description" content="Grok Build asks by default but its sandbox is off. Deny rules, sandbox profiles, what the sandbox misses on macOS, and what to check in an untrusted repo.">
+<link rel="canonical" href="https://ranwhat.com/guides/grok-build-security">
+<meta name="ai-summary" content="Grok Build asks by default but its sandbox is off. Deny rules, sandbox profiles, what the sandbox misses on macOS, and what to check in an untrusted repo.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/grok-build-security.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="og:url" content="https://ranwhat.com/guides/grok-build-security">
+<meta property="og:title" content="Grok Build security: permissions and sandbox settings | ranwhat">
+<meta property="og:description" content="Grok Build asks by default but its sandbox is off. Deny rules, sandbox profiles, what the sandbox misses on macOS, and what to check in an untrusted repo.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Grok Build security: permissions and sandbox settings | ranwhat">
+<meta name="twitter:description" content="Grok Build asks by default but its sandbox is off. Deny rules, sandbox profiles, what the sandbox misses on macOS, and what to check in an untrusted repo.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/grok-build-security#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Grok Build security: permissions, sandbox and safe settings","description":"Grok Build asks by default but its sandbox is off. Deny rules, sandbox profiles, what the sandbox misses on macOS, and what to check in an untrusted repo.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/grok-build-security","about":[{"@type":"Thing","name":"Grok Build"},{"@type":"Thing","name":"Security"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Grok Build security","item":"https://ranwhat.com/guides/grok-build-security"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Grok Build security</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of the <a href="/guides/ai-coding-agent-security">AI coding agent security checklist</a></p>
+    <h1>Grok Build security: permissions, sandbox and safe settings</h1>
+    <p class="lede">
+      Out of the box the Grok Build terminal UI asks before running anything not already allowed, and its sandbox is <b>off</b>. Permissions decide whether a call runs; the sandbox limits what an approved call can reach. You want both.
+    </p>
+    <p class="mono" style="margin:18px 0 0;font-size:12px;color:var(--faint)">
+      Settings come from the Grok Build documentation for the terminal UI and were not tested on a real install. The desktop app, formerly Cursor, has its own run modes and hooks. Published <time datetime="2026-12-02">2 December 2026</time>.
+    </p>
+  </div>
+</section>
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Defaults</div>
+    <div>
+      <h2>Is Grok Build safe to use with its default settings?</h2>
+      <p class="lede">
+        The default permission mode is <b>Ask</b>, which prompts for anything not already allowed. The default sandbox profile is <span class="icode">off</span>, so a call you approve runs with your own access.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Ask</span>
+          <span class="v">The default. Prompts for anything not already allowed</span></div>
+        <div class="row"><span class="k">Auto</span>
+          <span class="v">A classifier approves what it judges safe; deny rules and hooks still apply</span></div>
+        <div class="row"><span class="k">Always-approve</span>
+          <span class="v">Runs tool calls without asking, including <span class="icode">rm</span> and <span class="icode">git push</span> unless a deny rule or hook stops them</span></div>
+      </div>
+      <p style="margin-top:18px">
+        <span class="icode">Shift+Tab</span> cycles through the modes, so check the status line before you hand over a long task.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Rules</div>
+    <div>
+      <h2>How do I stop Grok Build running dangerous commands?</h2>
+      <p class="lede">
+        Add deny rules to <span class="icode">~/.grok/config.toml</span>. Deny always wins over allow, and still applies under always-approve.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>[ui]
+permission_mode = "ask"
+
+[permission]
+rules = [
+  { action = "allow", tool = "read" },
+  { action = "deny", tool = "bash", pattern = "rm -rf *" },
+  { action = "deny", tool = "bash", pattern = "git push --force*" },
+]</pre></div>
+      </div>
+      <p style="margin-top:18px">
+        A pattern matches how a command is written, so <span class="icode">rm -fr</span> is not caught by <span class="icode">rm -rf *</span>. Treat rules as a guard against accidents, and use the sandbox and a <a href="/guides/grok-build-hooks">hook</a> for more.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Sandbox</div>
+    <div>
+      <h2>How do I turn on the Grok Build sandbox?</h2>
+      <p class="lede">
+        Start with <span class="icode">grok --sandbox workspace</span>, set <span class="icode">GROK_SANDBOX=workspace</span>, or add a <span class="icode">[sandbox]</span> profile to your config. It uses Seatbelt on macOS and Landlock on Linux.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k"><span class="icode">workspace</span></span>
+          <span class="v">Reads everywhere; writes to the project, <span class="icode">~/.grok/</span> and temp; network allowed</span></div>
+        <div class="row"><span class="k"><span class="icode">read-only</span></span>
+          <span class="v">Reads everywhere; writes only to <span class="icode">~/.grok/</span> and temp</span></div>
+        <div class="row"><span class="k"><span class="icode">strict</span></span>
+          <span class="v">Reads the project and system paths; writes to the project, <span class="icode">~/.grok/</span> and temp</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Gaps</div>
+    <div>
+      <h2>What does the Grok Build sandbox not protect?</h2>
+      <p class="lede">
+        Three things the documentation states that are easy to miss.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Network on macOS</span>
+          <span class="v">Blocking the network of child processes works on Linux only. On macOS it does nothing, even under <span class="icode">read-only</span> and <span class="icode">strict</span></span></div>
+        <div class="row"><span class="k">Your keys</span>
+          <span class="v">Built-in profiles do not permanently protect paths such as <span class="icode">~/.ssh</span>. List them in a custom <span class="icode">deny</span></span></div>
+        <div class="row"><span class="k">The agent itself</span>
+          <span class="v">The model API and web tools are not blocked by the child network setting</span></div>
+      </div>
+      <div class="term">
+        <div class="term-body"><pre><span class="c-mut"># ~/.grok/sandbox.toml</span>
+[profiles.careful]
+extends = "workspace"
+restrict_network = true
+deny = ["~/.ssh", "**/.env", "**/*.pem"]</pre></div>
+      </div>
+      <p style="margin-top:18px">
+        Select it with <span class="icode">grok --sandbox careful</span>. Then try to read one of those files from a session and confirm it is refused: we have not tested how each path form is matched.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">05 / Repos</div>
+    <div>
+      <h2>Is it safe to open an untrusted repository?</h2>
+      <p class="lede">
+        Not until you have read its <span class="icode">.grok/</span> folder. Project hooks need your trust before they run, and that one decision covers project MCP and LSP servers too.
+      </p>
+      <p style="margin-top:18px">
+        Do not use <span class="icode">/hooks-trust</span> or <span class="icode">--trust</span> on code you have not read. Pair the <span class="icode">strict</span> profile with narrow permission rules.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-6">
+  <div class="shell band split">
+    <div class="marginal">01 / Audit</div>
+    <div>
+      <h2>How do I check what Grok Build already ran?</h2>
+      <p class="lede">
+        <span class="icode">uvx ranwhat watch --source grok</span> reads the session folders under <span class="icode">~/.grok/sessions/</span> and lists risky commands, deletions and credential reads.
+      </p>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-watch">uvx ranwhat watch --source grok</span>
+          <button class="copy" data-copy="#cmd-watch">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-3" id="questions">
+  <div class="shell band split">
+    <div class="marginal">07 / Questions</div>
+    <div>
+      <h2>Common questions about Grok Build security</h2>
+      <div class="faqs">
+        <div class="faq"><h3>Does Grok Build ask before running commands?</h3><p>In the default Ask mode, for anything not already allowed. An allow rule you added, or always-approve, removes the prompt.</p></div>
+        <div class="faq"><h3>Does a remembered always-allow cover rm?</h3><p>No. The documentation says a remembered grant still prompts for dangerous patterns such as rm and git push. An explicit allow rule in config or on the command line does not.</p></div>
+        <div class="faq"><h3>Can a project set always-approve for me?</h3><p>The default permission mode is read from your user or managed configuration, not from a project's .grok/config.toml.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">Sources</div>
+    <div>
+      <h2>Sources</h2>
+      <ul class="follow">
+        <li><a href="https://docs.grok.com/build/features/permissions">Grok Build docs: permissions<span>modes and allow and deny rules</span></a></li>
+        <li><a href="https://docs.grok.com/build/features/sandbox">Grok Build docs: sandbox<span>profiles and their limits</span></a></li>
+        <li><a href="https://docs.grok.com/build/features/hooks">Grok Build docs: hooks<span>project hooks and trust</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/grok-build-hooks">Grok Build hooks<span>block a command before it runs</span></a></li>
+        <li><a href="/guides/grok-build-session-history">Grok Build session history<span>find, export and delete</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">Security checklist<span>the whole list, in order</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

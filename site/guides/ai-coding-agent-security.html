@@ -89,6 +89,8 @@
     <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
     <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
     <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
     <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
     <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
     <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
@@ -641,7 +643,7 @@ aws iam delete-access-key --access-key-id &lt;old-key-id&gt;</pre></div>
       </p>
       <div class="rows">
         <div class="row"><span class="k">Covers</span>
-          <span class="v"><span class="icode">watch</span>: risky actions in the history of Claude Code and twenty-nine other coding agents. <span class="icode">clean</span>: credentials in their transcripts, masked only when you ask. <span class="icode">scan</span> and <span class="icode">live</span>: the authority a set of credentials carries. <span class="icode">reach</span>: the MCP servers in your agents' configuration, with secrets written inline, packages fetched at no fixed version and remote URLs, and the credential files no Read deny rule covers. Cursor users: see <a href="/guides/cursor-grok-build">the Grok Build rename</a>, <a href="/guides/cursor-archived-chats">archived chats</a> and <a href="/guides/grok-build-session-history">Grok Build sessions</a>.</span></div>
+          <span class="v"><span class="icode">watch</span>: risky actions in the history of Claude Code and twenty-nine other coding agents. <span class="icode">clean</span>: credentials in their transcripts, masked only when you ask. <span class="icode">scan</span> and <span class="icode">live</span>: the authority a set of credentials carries. <span class="icode">reach</span>: the MCP servers in your agents' configuration, with secrets written inline, packages fetched at no fixed version and remote URLs, and the credential files no Read deny rule covers. Cursor users: see <a href="/guides/cursor-grok-build">the Grok Build rename</a>, <a href="/guides/cursor-archived-chats">archived chats</a> and <a href="/guides/grok-build-session-history">Grok Build sessions</a>. On Grok Build, set up <a href="/guides/grok-build-security">permissions and the sandbox</a> and <a href="/guides/grok-build-hooks">hooks</a>.</span></div>
         <div class="row"><span class="k">Does not</span>
           <span class="v">Block anything while the agent works, unless you install its opt-in <a href="/commands#hook">hook</a> for Claude Code; beyond that, Claude Code's permission rules, hooks and sandbox do it. <span class="icode">reach</span> reads how an MCP server is configured, not what it is: it does not inspect a server's code, its tool descriptions or skills for malicious content. It flags a WebFetch call only when a secret-shaped value is in it, and does not flag a setup command that fetches its payload at run time.</span></div>
         <div class="row"><span class="k">OWASP</span>
@@ -766,6 +768,8 @@ aws iam delete-access-key --access-key-id &lt;old-key-id&gt;</pre></div>
           <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
           <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
           <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
           <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
           <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
           <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
