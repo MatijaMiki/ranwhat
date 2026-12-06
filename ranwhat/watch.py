@@ -7584,7 +7584,12 @@ def render(records, scanned, days, footer=True, locations=None, notes=None,
                     "No call that was read tripped a rule, but some could not "
                     "be read.")
             L += ["  " + GRN("Nothing flagged.")]
-        L += [DIM(line) for line in term.wrap(said, limit=width)] + [""]
+        L += [DIM(line) for line in term.wrap(said, limit=width)]
+        seen = _calls_said()
+        if seen:
+            L += [DIM(line) for line in term.wrap(
+                "Looked at %s." % seen, limit=width)]
+        L += [""]
         if notes:
             L += notes + [""]
         return "\n".join(L)
@@ -7836,6 +7841,26 @@ def _in_window_call(record, call, cutoff):
     return latest is None or latest >= cutoff
 
 
+# Calls the adapters' scan read this run, {"calls": n, "shell": n}, so a
+# scan that flagged nothing can say how much it looked at. Reset by each
+# scan_sources_counted; renders that never scanned (tests) print no count.
+_READ = {"calls": 0, "shell": 0, "partial": False}
+
+
+def _calls_said():
+    """"909 calls, 189 of them shell commands", or "" before any scan or
+    when no adapter call was read."""
+    n, shell = _READ["calls"], _READ["shell"]
+    # Claude Code's and OpenClaw's calls are not counted here, so a total
+    # that left them out would understate a run that read them.
+    if not n or _READ["partial"]:
+        return ""
+    said = "%d call%s" % (n, "" if n == 1 else "s")
+    if shell:
+        said += ", %d of them shell command%s" % (shell, "" if shell == 1 else "s")
+    return said
+
+
 def scan_source(source, stores, since_days=None, known=None, progress=None,
                 done=0, total=None):
     """Action Records for the tool calls in these stores of one adapter,
@@ -7854,6 +7879,9 @@ def scan_source(source, stores, since_days=None, known=None, progress=None,
             progress(done + i, total, store.path)
         try:
             for call in source.tool_calls(store):
+                _READ["calls"] += 1
+                if getattr(call, "kind", None) == "shell":
+                    _READ["shell"] += 1
                 hits, payload = judge(call, known)
                 if not hits:
                     continue
@@ -7899,6 +7927,7 @@ def scan_sources_counted(sources=SOURCES, root=None, state_dir=None,
     root = root or paths.get("claude-code")
     state_dir = state_dir or paths.get("openclaw")
     records, counts = [], {}
+    _READ.update(calls=0, shell=0, partial=False)
     unread = {} if unread is None else unread
     # Only the agents with transcripts to read are counted: one that is
     # not on this machine is not named in the report.
@@ -7922,6 +7951,7 @@ def scan_sources_counted(sources=SOURCES, root=None, state_dir=None,
                                                progress=step, known=known,
                                                unread=unread)
         records += recs
+        _READ["partial"] = _READ["partial"] or bool(counts["claude-code"])
         done = counts["claude-code"] + unread.get("claude-code", 0)
     for source, stores in others:
         records += scan_source(source, stores, since_days, known, progress,
@@ -7936,6 +7966,7 @@ def scan_sources_counted(sources=SOURCES, root=None, state_dir=None,
             progress=progress, done=done, total=done + extra, dbs=databases,
             unread=unread)
         records += recs
+        _READ["partial"] = _READ["partial"] or bool(counts["openclaw"])
     records.sort(key=lambda r: r.get("timestamp") or "", reverse=True)
     return records, counts
 
