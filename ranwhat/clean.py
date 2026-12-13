@@ -2701,10 +2701,17 @@ def _backup(path):
 _STAMP = re.compile(r"^[0-9]{8}-[0-9]{6}-[0-9]{6}(?:-[0-9]{1,2})?$")
 
 
-def _backup_folders(root):
+def _backup_folders(root, unread=None):
+    """The folders of backups under root. A root that is there and cannot
+    be listed is added to `unread` with why, when given: read as empty,
+    --delete-backups said there was nothing to delete and left them all."""
     try:
         names = sorted(os.listdir(root))
-    except OSError:
+    except FileNotFoundError:
+        return []
+    except OSError as e:
+        if unread is not None:
+            unread.append((root, e.strerror or type(e).__name__))
         return []
     out = []
     for name in names:
@@ -2742,7 +2749,7 @@ def delete_backups():
     the folders that could not be removed, each with why."""
     files = size = 0
     left = []
-    for folder in _backup_folders(_backup_root()):
+    for folder in _backup_folders(_backup_root(), left):
         n = b = 0
         for at, _dirs, names in os.walk(_whole(folder)):
             for name in names:
@@ -2785,9 +2792,15 @@ def backups_lines(deleted=None, how=DELETE_BACKUPS, width=None):
                     "Each still holds every value masked in it.",
                     "%s deletes them." % how]
     files, size, left = deleted
-    L.append("Deleted %s, %s." % (agents.plural(files, "backup"), _size(size))
-             if files else "None to delete.")
+    root = _backup_root()
+    if files:
+        L.append("Deleted %s, %s." % (agents.plural(files, "backup"), _size(size)))
+    elif not left:
+        L.append("None to delete.")
     for path, why in left:
+        if path == root:
+            L.append("Could not read it (%s). Nothing was deleted." % why)
+            continue
         said = "Could not delete  (%s)." % why
         L.append("Could not delete %s (%s)." % (
             _fit_path(_home_short(path), max(8, width - 2 - len(said))), why))

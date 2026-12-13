@@ -159,6 +159,19 @@ class TheFlag(_Backups):
         self.assertEqual(status, 1)
         self.assertIn("Could not delete", out)
 
+    def test_a_folder_it_cannot_read_is_not_an_empty_one(self):
+        """Read as empty, it said there was nothing to delete, exited 0,
+        and left every backup where it was."""
+        self.masked()
+        with mock.patch.object(os, "listdir",
+                               side_effect=PermissionError(13, "Permission denied")):
+            status, out, _err = _run("clean", "--delete-backups")
+        self.assertEqual(status, 1)
+        self.assertIn("Could not read it (Permission denied). Nothing was "
+                      "deleted.", out)
+        self.assertNotIn("None to delete", out)
+        self.assertEqual(clean.backups()[0], 1)
+
     def test_searches_nothing(self):
         with mock.patch.object(clean, "scan_sources",
                                side_effect=AssertionError("searched")):
