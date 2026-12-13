@@ -1771,6 +1771,15 @@ def _clean_notes(args, searched, kept=0):
     return notes
 
 
+def _backups_note(args):
+    """Under a clean that masked nothing, the backups an earlier one left:
+    each is a transcript with its secrets still in it, and easy to forget."""
+    if args.apply or not clean_mod.backups()[0]:
+        return []
+    return [part for line in clean_mod.backups_lines()
+            for part in term.wrap(line)]
+
+
 # What `ranwhat sources` says of what clean does with an agent's files.
 _MASKING = {
     "rewrite": "clean can mask it",
@@ -2797,6 +2806,10 @@ def _main(argv=None):
                         "it, clean reports and then opens a review session. "
                         "revoke: take back what it lists, keeping a copy of "
                         "each settings file first")
+    p.add_argument("--delete-backups", action="store_true",
+                   help="clean: delete the copies masking kept in "
+                        "~/.ranwhat/backups, which still hold every masked "
+                        "value, and exit. Nothing is searched or masked")
     p.add_argument("--fail-on", metavar="SEVERITY",
                    choices=list(sarif_mod.SEVERITIES),
                    help="check, watch, clean: exit with status %d when "
@@ -2883,6 +2896,16 @@ def _main(argv=None):
         # if it were DIR, and `clean DIR --apply` would have masked it.
         p.error(_takes_no_path(args.command, args.profile))
 
+    if args.delete_backups:
+        if args.command != "clean":
+            # Accepted and ignored, the backups would still be there.
+            p.error("--delete-backups is only for clean")
+        if args.apply:
+            # One run that masks and deletes its own backups has none: a
+            # mask that went wrong could not be put back.
+            p.error("--delete-backups runs on its own: mask with --apply, "
+                    "look at the transcripts, then delete the backups")
+
     if args.html and args.command not in _HTML_COMMANDS:
         # Accepted and ignored, it exited 0 and left no file behind.
         p.error("--html is only for demo, scan and live"
@@ -2963,6 +2986,19 @@ def _main(argv=None):
             p.error("check never changes anything; mask with `clean`")
         return _check(args)
 
+    if args.command == "clean" and args.delete_backups:
+        files, size, left = clean_mod.delete_backups()
+        if args.json:
+            print(_json_text({"backups": {
+                "path": clean_mod._backup_root(), "deleted": files,
+                "bytes": size,
+                "not_deleted": dict((path, why) for path, why in left)}}))
+        else:
+            for line in clean_mod.backups_lines((files, size, left)):
+                for part in term.wrap(line):
+                    print(part)
+        return 1 if left else 0
+
     if args.command == "clean":
         bar, step = _progress_line(args)
         known = {}            # for the review: never written anywhere
@@ -3014,7 +3050,8 @@ def _main(argv=None):
                                shown=shown, others=searched.others,
                                read_only=searched.read_only,
                                skipped=searched.skipped,
-                               notes=_clean_notes(args, searched, kept)))
+                               notes=_clean_notes(args, searched, kept)
+                               + _backups_note(args)))
         # The findings are already in memory; making someone re-scan a
         # large history just to act on what they read is wasteful.
         if (findings and not args.apply and not args.no_interactive

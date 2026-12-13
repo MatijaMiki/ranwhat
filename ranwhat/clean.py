@@ -2694,6 +2694,106 @@ def _backup(path):
     return dest
 
 
+# The folder _backup makes for one mask: its stamp, and a counter when two
+# fell on the same tick. Nothing else under the root is a backup, so
+# nothing else there is counted or deleted: RANWHAT_HOME may be a folder
+# someone keeps other things in.
+_STAMP = re.compile(r"^[0-9]{8}-[0-9]{6}-[0-9]{6}(?:-[0-9]{1,2})?$")
+
+
+def _backup_folders(root):
+    try:
+        names = sorted(os.listdir(root))
+    except OSError:
+        return []
+    out = []
+    for name in names:
+        path = os.path.join(root, name)
+        # A link is not followed: what it points at is not ours to delete.
+        if _STAMP.match(name) and os.path.isdir(path) and not os.path.islink(path):
+            out.append(path)
+    return out
+
+
+def _whole(path):
+    """`path` as Windows opens it past MAX_PATH, where a backup often is."""
+    if os.name == "nt" and not path.startswith("\\\\"):
+        return _WHOLE + path
+    return path
+
+
+def backups():
+    """(files, bytes) of the backups clean holds: each a transcript as it
+    was before a mask, every masked value still in it."""
+    files = size = 0
+    for folder in _backup_folders(_backup_root()):
+        for at, _dirs, names in os.walk(_whole(folder)):
+            for name in names:
+                try:
+                    size += os.lstat(os.path.join(at, name)).st_size
+                except OSError:
+                    continue
+                files += 1
+    return files, size
+
+
+def delete_backups():
+    """Delete every backup. Returns (files, bytes, left): what went, and
+    the folders that could not be removed, each with why."""
+    files = size = 0
+    left = []
+    for folder in _backup_folders(_backup_root()):
+        n = b = 0
+        for at, _dirs, names in os.walk(_whole(folder)):
+            for name in names:
+                try:
+                    b += os.lstat(os.path.join(at, name)).st_size
+                except OSError:
+                    continue
+                n += 1
+        try:
+            shutil.rmtree(_whole(folder))
+        except OSError as e:
+            left.append((folder, e.strerror or type(e).__name__))
+            continue
+        files, size = files + n, size + b
+    return files, size, left
+
+
+def _size(n):
+    for unit, step in (("GB", 1 << 30), ("MB", 1 << 20), ("KB", 1 << 10)):
+        if n >= step:
+            return "%.1f %s" % (n / float(step), unit)
+    return "%d bytes" % n
+
+
+DELETE_BACKUPS = "ranwhat clean --delete-backups"
+
+
+def backups_lines(deleted=None, how=DELETE_BACKUPS, width=None):
+    """What clean says of its backups, each line short enough to print
+    two columns in: where they are, then how many there are and how to
+    delete them (`how`, the command where it is said) or, given
+    delete_backups()'s answer, what was deleted."""
+    width = term.width() if width is None else width
+    L = ["Backups: %s" % _fit_path(_home_short(_backup_root()), width - 11)]
+    if deleted is None:
+        files, size = backups()
+        if not files:
+            return L + ["None there."]
+        return L + ["%s, %s." % (agents.plural(files, "backup"), _size(size)),
+                    "Each still holds every value masked in it.",
+                    "%s deletes them." % how]
+    files, size, left = deleted
+    L.append("Deleted %s, %s." % (agents.plural(files, "backup"), _size(size))
+             if files else "None to delete.")
+    for path, why in left:
+        said = "Could not delete  (%s)." % why
+        L.append("Could not delete %s (%s)." % (
+            _fit_path(_home_short(path), max(8, width - 2 - len(said))), why))
+    return L
+
+
 def scan(root=CLAUDE_PROJECTS, since_days=None, apply=False, progress=None,
          known=None, copies=True, read=None, remember=None, skipped=None,
          unread=None, spare=None):
@@ -3304,7 +3404,8 @@ _TITLE = "  ranwhat clean  "
 _TAGLINE = "· secrets sitting in local transcripts"
 # Said under every "Backups:" line: a backup is the transcript as it was.
 _BACKUPS_HOLD = ("They still hold every masked value.",
-                 "Delete them once the transcripts look right.")
+                 "Once the transcripts look right, ranwhat clean "
+                 "--delete-backups deletes them.")
 _ROTATE_WHY = ("They have been written to disk in plaintext and sat in a model "
               "context you do not control. Masking them here stops them "
               "leaking again. It does not make them safe.")
@@ -3501,6 +3602,7 @@ _COMMANDS = (
     ("rotate", "what to rotate, grouped by provider"),
     ("open [n]", "open the page to rotate each key, or that one's"),
     ("revoke <n>", "revoke that token now (GitHub, Slack, Google)"),
+    ("backups [delete]", "the backups masking left, or delete them"),
     ("quit", "leave (nothing is masked unless you asked)"),
 )
 
@@ -3686,6 +3788,17 @@ def review(findings, scanned, stream=None, values=None, paths=None, shown=None,
                     _print("  %s %s" % (BOLD("%3d" % i),
                                         _fit(label, width - lead)))
                     _print(" " * lead + rest)
+            _print()
+            continue
+
+        if cmd == "backups":
+            if arg not in (None, "delete"):
+                _print(RED("  backups, or backups delete"))
+                continue
+            for line in backups_lines(delete_backups() if arg else None,
+                                      how="backups delete"):
+                for part in term.wrap(line):
+                    _print(DIM(part))
             _print()
             continue
 

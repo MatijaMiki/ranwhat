@@ -118,8 +118,9 @@ class ReportFitsTheTerminal(_Width):
             text = _render(width, FINDINGS, 5, ["/a"], True)
             self.assertFits(text, width)
             folded = " ".join(" ".join(_lines(text)).split())
-            self.assertIn("They still hold every masked value. Delete them "
-                          "once the transcripts look right.", folded)
+            self.assertIn("They still hold every masked value. Once the "
+                          "transcripts look right, ranwhat clean "
+                          "--delete-backups deletes them.", folded)
 
     def test_nothing_found(self):
         for width in self.WIDTHS:

@@ -303,6 +303,7 @@ in a file Claude Code keeps for 30 days by default.
 ```bash
 ranwhat clean               # report, then open a review session
 ranwhat clean --apply       # mask everything without asking
+ranwhat clean --delete-backups   # delete the copies masking kept, and exit
 ```
 
 `clean` also searches the files Claude Code keeps beside its transcripts:
@@ -330,6 +331,7 @@ ranwhat> keep 3         leave it alone, and do not report it again
 ranwhat> rotate         what to rotate, grouped by provider, with each page
 ranwhat> open           open those pages in your browser (open 3: just that one)
 ranwhat> revoke 3       revoke that token now, at GitHub, Slack or Google
+ranwhat> backups        the backups masking left (backups delete: delete them)
 ```
 
 `keep` is remembered: a value you keep is neither listed nor counted by
@@ -360,6 +362,22 @@ ordinary config are left alone, and so are published documentation examples
 (AWS's `AKIAIOSFODNN7EXAMPLE`) and obvious test fixtures such as
 `AKIA1234567890ABCDEF`. Backups go to `~/.ranwhat/backups`, and the
 rewritten file is parsed back before it replaces the original.
+
+**The backups still hold the secrets.** A backup is the transcript as it
+was, every masked value in it, readable by you alone (0600, in a 0700
+folder). Once the masked transcripts look right, delete them:
+
+```bash
+ranwhat clean --delete-backups
+```
+
+It searches and masks nothing, deletes only the folders `clean` made
+under `~/.ranwhat/backups` (`$RANWHAT_HOME/backups`), says how many files
+went, and exits 1 if one could not be removed. `--json` prints the same
+as `{"backups": {"path", "deleted", "bytes", "not_deleted"}}`. It does not
+go with `--apply`: a run that masked and deleted its own backups would
+have none. Until you delete them, a later `ranwhat clean` says how many
+are left.
 
 A password typed into a command, with no key beside it, is found where the
 command takes it: `mysql -pPASSWORD` (and mysqldump, mysqladmin, mariadb),
