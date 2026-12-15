@@ -75,7 +75,7 @@ Claude Code に高リスクなコマンドの実行前に確認させたい場�
 
 `watch` が検出した内容の記録を、後から変更されたかどうか分かる形で残すには、
 `ranwhat ledger record` があなたのマシン上のハッシュチェーンに追記し、
-`ranwhat ledger verify` が整合しなくなった最初の行を名指しします。
+`ranwhat ledger verify` が整合しなくなった最初の行を示します。
 
 ## 無料版と有料版
 
@@ -92,7 +92,7 @@ CI トークンとチームメイトの追加、各トークンスコープで�
 - [Commands](https://ranwhat.com/commands): すべてのコマンドとフラグ
 - [GitHub Action](https://github.com/MatijaMiki/ranwhat/blob/main/docs/reference.md#in-ci-the-github-action):
   エージェントが実行されたステップの後に CI で `ranwhat check` を実行します。
-  検出結果でジョブを失敗させたり、SARIF をアップロードしたりできます
+  検出結果でジョブを失敗させ、SARIF は既定でコードスキャンへアップロードします
 - [Full reference](https://github.com/MatijaMiki/ranwhat/blob/main/docs/reference.md):
   各エージェントが履歴を保持する場所、ルール、ignore ファイル、Claude Code
   プラグイン、オンラインに送信される内容の正確な内訳
