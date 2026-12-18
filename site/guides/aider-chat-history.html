@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aider chat history: where it is and how to clear it | ranwhat</title>
+<meta name="description" content="Aider appends every session to .aider.chat.history.md in your repository and never deletes it. What the file holds, how to restore, move or clear it.">
+<link rel="canonical" href="https://ranwhat.com/guides/aider-chat-history">
+<meta name="ai-summary" content="Aider appends every session to .aider.chat.history.md in your repository and never deletes it. What the file holds, how to restore, move or clear it.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/aider-chat-history.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="og:url" content="https://ranwhat.com/guides/aider-chat-history">
+<meta property="og:title" content="Aider chat history: where it is and how to clear it | ranwhat">
+<meta property="og:description" content="Aider appends every session to .aider.chat.history.md in your repository and never deletes it. What the file holds, how to restore, move or clear it.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Aider chat history: where it is and how to clear it | ranwhat">
+<meta name="twitter:description" content="Aider appends every session to .aider.chat.history.md in your repository and never deletes it. What the file holds, how to restore, move or clear it.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/aider-chat-history#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Aider chat history: where the files are and how to clear them","description":"Aider appends every session to .aider.chat.history.md in your repository and never deletes it. What the file holds, how to restore, move or clear it.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/aider-chat-history","about":[{"@type":"Thing","name":"Aider"},{"@type":"Thing","name":"Chat history"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Aider chat history","item":"https://ranwhat.com/guides/aider-chat-history"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+    <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Aider chat history</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of <a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></p>
+    <h1>Aider chat history: where the files are and how to clear them</h1>
+    <p class="lede">
+      Aider has no history folder of its own. It writes two files into the repository you run it in, appends to them on every start and never removes anything. That makes the history easy to find and easy to commit by mistake.
+    </p>
+    <p class="mono" style="margin:18px 0 0;font-size:12px;color:var(--faint)">
+      File names, options and formats come from the Aider options reference and from ranwhat's reader, checked against the Aider source at v0.86.2. Published <time datetime="2026-12-18">18 December 2026</time>.
+    </p>
+  </div>
+</section>
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Where</div>
+    <div>
+      <h2>Where does Aider save chat history?</h2>
+      <p class="lede">
+        In <span class="icode">.aider.chat.history.md</span> at the root of the git repository you ran it in, or in the current folder when there is no repository.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">.aider.chat.history.md</span>
+          <span class="v">The conversation as Markdown: what you typed, what the model replied, the commands that ran and the files added to the chat</span></div>
+        <div class="row"><span class="k">.aider.input.history</span>
+          <span class="v">Every line you typed at the prompt, with timestamps, including answers to yes/no questions</span></div>
+        <div class="row"><span class="k">.aider.llm.history</span>
+          <span class="v">The raw messages sent to the model. Only written if you turn it on with --llm-history-file</span></div>
+      </div>
+      <p style="margin-top:18px">
+        Each start adds a line "# aider chat started at" with the local date and time, followed by the session. There is one file per repository, not one per session.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Read</div>
+    <div>
+      <h2>How do I read or restore an old Aider chat?</h2>
+      <p class="lede">
+        Open <span class="icode">.aider.chat.history.md</span> in any editor: it is plain Markdown. To have Aider load the earlier messages back into the conversation, start it with <span class="icode">--restore-chat-history</span>.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>less .aider.chat.history.md                <span class="c-mut"># read it</span>
+grep -n "aider chat started" .aider.chat.history.md  <span class="c-mut"># where each session begins</span>
+aider --restore-chat-history               <span class="c-mut"># continue with the old messages</span></pre></div>
+      </div>
+      <p style="margin-top:18px">
+        Restore is off by default, so a new start begins with an empty conversation even though the file keeps growing. The same switch is <span class="icode">AIDER_RESTORE_CHAT_HISTORY=true</span> or <span class="icode">restore-chat-history: true</span> in <span class="icode">.aider.conf.yml</span>.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Clear</div>
+    <div>
+      <h2>How do I clear or delete Aider chat history?</h2>
+      <p class="lede">
+        Delete the two files while Aider is closed. Inside Aider, <span class="icode">/clear</span> only empties the conversation the model sees; the file on disk stays as it was.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">/clear</span>
+          <span class="v">Clears the chat history in the current conversation. Nothing is removed from disk</span></div>
+        <div class="row"><span class="k">/reset</span>
+          <span class="v">Drops all files from the chat and clears the conversation. Nothing is removed from disk</span></div>
+        <div class="row"><span class="k">Delete the files</span>
+          <span class="v"><span class="icode">rm .aider.chat.history.md .aider.input.history</span> in each repository you used Aider in</span></div>
+        <div class="row"><span class="k">Find them all</span>
+          <span class="v"><span class="icode">find ~ -maxdepth 4 -name &#39;.aider*history*&#39;</span> lists the history files in your projects</span></div>
+      </div>
+      <p style="margin-top:18px">
+        Aider has no expiry setting. The files grow until you delete them.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Move</div>
+    <div>
+      <h2>How do I move the history or keep it out of git?</h2>
+      <p class="lede">
+        Set <span class="icode">--chat-history-file</span> and <span class="icode">--input-history-file</span>, or the environment variables <span class="icode">AIDER_CHAT_HISTORY_FILE</span> and <span class="icode">AIDER_INPUT_HISTORY_FILE</span>.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre><span class="c-mut"># .aider.conf.yml</span>
+chat-history-file: ~/.aider-history/myrepo.chat.md
+input-history-file: ~/.aider-history/myrepo.input</pre></div>
+      </div>
+      <p style="margin-top:18px">
+        By default Aider offers to add <span class="icode">.aider*</span> to <span class="icode">.gitignore</span> on first run. Check that the line is there before you push: run <span class="icode">git check-ignore -v .aider.chat.history.md</span>. If the file was already committed, removing it in a later commit does not take it out of the repository history.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">05 / Secrets</div>
+    <div>
+      <h2>What sensitive data ends up in Aider history?</h2>
+      <p class="lede">
+        Anything you typed and anything Aider printed, plus the command line you started it with.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Command line</span>
+          <span class="v">Aider writes its launch settings to the log at every start. It hides --openai-api-key and --anthropic-api-key, but a key passed as --api-key provider=KEY is written in the clear</span></div>
+        <div class="row"><span class="k">Edited files</span>
+          <span class="v">The SEARCH/REPLACE blocks of every edit are in the log, so lines from a .env file the model edited are too</span></div>
+        <div class="row"><span class="k">/git output</span>
+          <span class="v">The output of /git commands is logged. The output of /run and /test is not</span></div>
+      </div>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-clean">uvx ranwhat clean --source aider</span>
+          <button class="copy" data-copy="#cmd-clean">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <p style="margin-top:18px">
+        Run it inside the repository: Aider keeps its history there, so ranwhat reads the history of the repository you are in. <span class="icode">uvx ranwhat watch --source aider</span> lists the commands that ran and the files that were added to the chat.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="mark-3" id="questions">
+  <div class="shell band split">
+    <div class="marginal">06 / Questions</div>
+    <div>
+      <h2>Common questions about Aider chat history</h2>
+      <div class="faqs">
+        <div class="faq"><h3>Does Aider remember previous chats?</h3><p>Not by default. The history file is kept, but a new start begins with an empty conversation unless you pass --restore-chat-history.</p></div>
+        <div class="faq"><h3>Can I turn Aider chat history off?</h3><p>There is no documented off switch. You can move the file out of the repository with --chat-history-file and delete it when you are done.</p></div>
+        <div class="faq"><h3>Is .aider.chat.history.md safe to commit?</h3><p>No. It can hold file contents, command output and keys. Keep .aider* in .gitignore.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">Sources</div>
+    <div>
+      <h2>Sources</h2>
+      <ul class="follow">
+        <li><a href="https://aider.chat/docs/config/options.html">Aider: options reference<span>history file options and their environment variables</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/sources/aider.py">ranwhat source: aider.py<span>what each line of the log means, read from the Aider source</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/ai-coding-agent-history-locations">Where AI coding agents keep history<span>every other agent's store</span></a></li>
+        <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history<span>per project, deleted after 30 days</span></a></li>
+        <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key<span>what to do when a key is in a log</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+          <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

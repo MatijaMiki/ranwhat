@@ -36,7 +36,7 @@
 <link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script src="/theme.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/ai-coding-agent-history-locations#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Where each AI coding agent keeps your conversation history","description":"Claude Code, Codex, Gemini CLI, Cursor and other agents keep every session on your disk, file contents and secrets included. Where each one is, and how to clear it.","datePublished":"2026-10-09","dateModified":"2026-11-16","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/ai-coding-agent-history-locations","about":[{"@type":"Thing","name":"AI coding agents"},{"@type":"Thing","name":"AI agent transcripts"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Agent history locations","item":"https://ranwhat.com/guides/ai-coding-agent-history-locations"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/ai-coding-agent-history-locations#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Where each AI coding agent keeps your conversation history","description":"Claude Code, Codex, Gemini CLI, Cursor and other agents keep every session on your disk, file contents and secrets included. Where each one is, and how to clear it.","datePublished":"2026-10-09","dateModified":"2026-12-18","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/ai-coding-agent-history-locations","about":[{"@type":"Thing","name":"AI coding agents"},{"@type":"Thing","name":"AI agent transcripts"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Agent history locations","item":"https://ranwhat.com/guides/ai-coding-agent-history-locations"}]}]}</script>
 </head>
 <body class="in-guides">
 <header>
@@ -92,6 +92,8 @@
     <li><a href="/guides/grok-build-security">Grok Build security</a></li>
     <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
     <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+    <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
     <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
     <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
     <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
@@ -137,7 +139,7 @@
       </div>
     </div>
     <p class="mono" style="margin:22px 0 0;font-size:12px;color:var(--faint)">
-      Paths are the ones ranwhat reads, checked against vendor documentation where it exists (see Sources). Published 20 October 2026, updated <time datetime="2026-11-16">16 November 2026</time>.
+      Paths are the ones ranwhat reads, checked against vendor documentation where it exists (see Sources). Published 20 October 2026, updated <time datetime="2026-12-18">18 December 2026</time>.
     </p>
   </div>
 </section>
@@ -327,7 +329,7 @@ find ~ -maxdepth 4 -name '.aider*history*' 2&gt;/dev/null</pre></div>
         <div class="row"><span class="k">Cline, Roo, Continue</span>
           <span class="v">Delete the task folders or session files you no longer need.</span></div>
         <div class="row"><span class="k">Aider</span>
-          <span class="v">Delete <span class="icode">.aider.chat.history.md</span> and <span class="icode">.aider.input.history</span>. <span class="icode">AIDER_CHAT_HISTORY_FILE</span> and <span class="icode">AIDER_INPUT_HISTORY_FILE</span> move them.</span></div>
+          <span class="v">Delete <span class="icode">.aider.chat.history.md</span> and <span class="icode">.aider.input.history</span>. <span class="icode">AIDER_CHAT_HISTORY_FILE</span> and <span class="icode">AIDER_INPUT_HISTORY_FILE</span> move them. More in <a href="/guides/aider-chat-history">Aider chat history</a>.</span></div>
       </div>
       <p style="margin-top:26px">
         Deleting a file removes your local copy and nothing else. What the
@@ -406,7 +408,7 @@ ranwhat check --path codex=~/work/.codex   <span class="c-mut">history kept some
         <div class="faq"><h3>Where is Claude Code history stored?</h3><p>In <span class="icode">~/.claude/projects/&lt;project&gt;/&lt;session-id&gt;.jsonl</span>, deleted after 30 days by default. <a href="/guides/claude-code-history">Claude Code history</a> and <a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a> go deeper.</p></div>
         <div class="faq"><h3>Where does Cursor store chat history?</h3><p>In one SQLite database, <span class="icode">Cursor/User/globalStorage/state.vscdb</span>, and the CLI in <span class="icode">~/.cursor/chats</span>. <a href="/guides/cursor-chat-history">Cursor chat history</a> has each path.</p></div>
         <div class="faq"><h3>Where does Codex store its sessions?</h3><p>In <span class="icode">~/.codex/sessions/YYYY/MM/DD/</span>, one rollout file per thread, with no retention period documented. <a href="/guides/codex-cli-session-history">Codex session history</a> has the rest.</p></div>
-        <div class="faq"><h3>Where does Gemini CLI keep chat history?</h3><p>In <span class="icode">~/.gemini/tmp/&lt;project&gt;/chats/</span>, kept 30 days by default under <span class="icode">general.sessionRetention</span>.</p></div>
+        <div class="faq"><h3>Where does Gemini CLI keep chat history?</h3><p>In <span class="icode">~/.gemini/tmp/&lt;project&gt;/chats/</span>, kept 30 days by default under <span class="icode">general.sessionRetention</span>. Commands to list, resume and delete are in <a href="/guides/gemini-cli-session-history">Gemini CLI session history</a>.</p></div>
         <div class="faq"><h3>Is coding agent history encrypted?</h3><p>Mostly not. Apart from Windsurf's Cascade files, every store in the table is plain JSON, text or SQLite, protected only by file permissions.</p></div>
       </div>
     </div>
@@ -510,6 +512,8 @@ ranwhat check --path codex=~/work/.codex   <span class="c-mut">history kept some
           <li><a href="/guides/grok-build-security">Grok Build security</a></li>
           <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
           <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+          <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
           <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
           <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
           <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
