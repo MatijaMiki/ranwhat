@@ -35,7 +35,8 @@ SKIP = {
 FIRST = ["index.html", "install.html", "commands.html", "watch.html", "clean.html",
          "scan.html", "pricing.html", "faq.html", "about.html", "guides.html"]
 LAST = ["updates.html", "contact.html", "privacy.html", "terms.html"]
-FULL_WARN_CHARS = 500_000
+# A guard against a runaway file, not a format limit: raised from 500k when the guides passed it.
+FULL_WARN_CHARS = 600_000
 
 VOID = {"br", "wbr", "img", "input", "meta", "link", "hr", "source", "col", "area"}
 # Never content: interface, navigation and form controls. A <form> itself stays:
