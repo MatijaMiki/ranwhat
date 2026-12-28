@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Claude Code safe? What it can do on your machine | ranwhat</title>
+<meta name="description" content="Safe with the right setup, risky without one. What Claude Code can read and run on your machine, what it keeps and sends, what went wrong, how to check.">
+<link rel="canonical" href="https://ranwhat.com/guides/is-claude-code-safe">
+<meta name="ai-summary" content="Safe with the right setup, risky without one. What Claude Code can read and run on your machine, what it keeps and sends, what went wrong, how to check.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/is-claude-code-safe.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="og:url" content="https://ranwhat.com/guides/is-claude-code-safe">
+<meta property="og:title" content="Is Claude Code safe? What it can do on your machine | ranwhat">
+<meta property="og:description" content="Safe with the right setup, risky without one. What Claude Code can read and run on your machine, what it keeps and sends, what went wrong, how to check.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Is Claude Code safe? What it can do on your machine | ranwhat">
+<meta name="twitter:description" content="Safe with the right setup, risky without one. What Claude Code can read and run on your machine, what it keeps and sends, what went wrong, how to check.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/is-claude-code-safe#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Is Claude Code safe to run on your own computer?","description":"Safe with the right setup, risky without one. What Claude Code can read and run on your machine, what it keeps and sends, what went wrong, how to check.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/is-claude-code-safe","about":[{"@type":"Thing","name":"Claude Code"},{"@type":"Thing","name":"AI agent security"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Is Claude Code safe?","item":"https://ranwhat.com/guides/is-claude-code-safe"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+    <li><a href="/guides/is-claude-code-safe" aria-current="page">Is it safe?</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+    <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+    <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Is Claude Code safe?</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of the <a href="/guides/ai-coding-agent-security">AI coding agent security checklist</a></p>
+    <h1>Is Claude Code safe to run on your own computer?</h1>
+    <p class="lede">
+      It can be, once it is set up for it. Claude Code is a program that runs
+      commands as you, next to your files and the tokens in your shell. How
+      safe that is depends on four things: the permission mode it runs in,
+      the boundary you give it, the tokens within its reach, and how current
+      the build is.
+    </p>
+    <div class="rows" style="margin-top:30px">
+      <div class="row"><span class="k">Short answer</span>
+        <span class="v">Yes, with its guards on: a current build, started inside the project, in Manual mode or the default auto mode, with the sandbox turned on. <strong>Not in bypassPermissions mode on the machine that holds your keys.</strong> Anthropic says that mode belongs in isolated containers and VMs.</span></div>
+      <div class="row"><span class="k">Biggest risk</span>
+        <span class="v">A command nobody read, running as you: in a mode that skips prompts, after a quick yes, or because a repository, a web page or an error message steered the agent. Your SSH keys, cloud credentials and <span class="icode">.env</span> files are within the same reach.</span></div>
+      <div class="row"><span class="k">Check now</span>
+        <div class="v">
+          <p style="margin:0 0 12px">See what your agents already ran, and the secrets they left on disk. It changes nothing in their history.</p>
+          <div class="cmd">
+            <span class="dollar">$</span>
+            <span id="cmd-check">uvx ranwhat check</span>
+            <button class="copy" data-copy="#cmd-check">Copy</button>
+          </div>
+        </div></div>
+    </div>
+    <p class="mono" style="margin:22px 0 0;font-size:12px;color:var(--faint)">
+      Checked against the Claude Code documentation, Anthropic's security advisories and the reports under Sources. Published <time datetime="2026-12-28">28 December 2026</time>.
+    </p>
+  </div>
+</section>
+
+<section class="mark-1" id="reach">
+  <div class="shell band split">
+    <div class="marginal">01 / Reach</div>
+    <div>
+      <h2>What it can do on your computer.</h2>
+      <p class="lede">
+        Claude Code runs on your machine as your user. Whatever your account
+        can read, change or reach over the network, a command it runs can
+        too, unless a permission mode, a rule or the sandbox stops it.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Runs as you</span>
+          <span class="v">Bash commands run with the environment Claude Code was started in. Sandboxed commands inherit it as well by default, secrets included, so a token exported in that shell is within reach of every command the agent runs.</span></div>
+        <div class="row"><span class="k">Starting mode</span>
+          <span class="v">With Claude Code v2.1.283 or later, an interactive session in a terminal or VS Code starts in auto mode unless a flag or a settings file picks another. A separate classifier model reviews actions instead of you. By default it blocks, among other things, irreversibly destroying files that existed before the session. Anthropic is clear that auto mode reduces prompts but does not guarantee safety.</span></div>
+        <div class="row"><span class="k">Manual mode</span>
+          <span class="v">Config value <span class="icode">default</span>. It starts read-only and asks before it edits a file or runs a command that can change your system. <span class="icode">acceptEdits</span> goes further: it approves <span class="icode">rm</span>, <span class="icode">mv</span>, <span class="icode">cp</span>, <span class="icode">sed</span> and a few other filesystem commands on paths inside the working directory without asking.</span></div>
+        <div class="row"><span class="k">No prompt</span>
+          <span class="v">A built-in set of read-only commands runs without a prompt in every mode: <span class="icode">ls</span>, <span class="icode">cat</span>, <span class="icode">grep</span>, <span class="icode">find</span>, <span class="icode">head</span>, <span class="icode">tail</span> and others. The set is not configurable, and it includes <span class="icode">cat</span>, so <span class="icode">cat .env</span> inside the project needs no approval unless a rule covers it.</span></div>
+        <div class="row"><span class="k">Bypass</span>
+          <span class="v"><span class="icode">--dangerously-skip-permissions</span> turns off prompts and safety checks. Deny rules, explicit ask rules and an <span class="icode">rm</span> aimed at a critical path such as <span class="icode">~</span> still hold. Anthropic says to use it only in isolated environments such as containers and VMs, since prompt injection goes unchecked. From 2.1.311, one environment variable removes even the <span class="icode">rm</span> prompt.</span></div>
+        <div class="row"><span class="k">Folder boundary</span>
+          <span class="v">In Manual mode, the file tools ask before they read or write outside the folder you started in. The boundary is a prompt, not a wall: a Bash command you approve can write anywhere your account can. Started in your home folder, the boundary is all of it, and Claude Code does not save trust there, so the trust dialog comes back on every launch.</span></div>
+        <div class="row"><span class="k">MCP servers</span>
+          <span class="v">Local MCP servers, hooks and helper commands run outside the sandbox with your full access. Anthropic reviews connectors before it lists them in its directory, but does not security-audit or manage any MCP server. A project's <span class="icode">.mcp.json</span> servers ask before they connect in an interactive session; under <span class="icode">claude -p</span> in a folder you never trusted, they connect without asking.</span></div>
+      </div>
+      <div class="term" style="margin-top:30px">
+        <div class="term-body"><pre>claude --version                <span class="c-mut">2.1.260 or later: see the advisories below</span>
+cd ~/code/myapp &amp;&amp; claude       <span class="c-mut">start in the project, not in ~</span>
+/permissions                    <span class="c-mut">in the session: every rule, and the file it came from</span></pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Claude Code enforces permission rules, not the model. A line in
+        <span class="icode">CLAUDE.md</span> shapes what Claude tries, but
+        does not change what it is allowed to do. To make the file tools
+        refuse anything outside the working directories in every mode, set
+        <span class="icode">permissions.blockReadsOutsideWorkingDirectories</span>
+        (v2.1.257 or later); it does not refuse shell commands the same way.
+        The full picture of what an agent can reach is in
+        <a href="/guides/ai-coding-agent-security#reach">the checklist</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-2" id="incidents">
+  <div class="shell band split">
+    <div class="marginal">02 / Incidents</div>
+    <div>
+      <h2>What has gone wrong.</h2>
+      <p class="lede">
+        Deleted files, sandbox escapes and stolen data, oldest first. Each row
+        links its source. Reports from users are marked as such: nobody has
+        independently verified them.
+      </p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>When</th><th>What happened</th><th>What it needed</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nowrap">14 Dec 2025</span></td>
+              <td data-label="What happened">A <a href="https://news.ycombinator.com/item?id=46268222">Hacker News thread</a>, "Claude CLI deleted my home directory and wiped my Mac", links a user's Reddit report of just that. User-reported, and doubted by some commenters. The Reddit post would not load without a login when this page was checked.</td>
+              <td data-label="What it needed">A session with prompts off. Commenters quote the poster calling it "yolo mode".</td></tr>
+          <tr><td><span class="nowrap">5 Apr 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/issues/43887">GitHub issue #43887</a>: Claude Code removed 18 files a user had written, on Windows with Git Bash, after deciding they were another agent's mistaken output. They were not in git, and <span class="icode">rm</span> skips the Recycle Bin. Closed as a duplicate.</td>
+              <td data-label="What it needed">An <span class="icode">rm</span> that, by the reporter's account, ran in default mode with no confirmation, on files nothing else had copied.</td></tr>
+          <tr><td><span class="nowrap">20 Apr 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-vp62-r36r-9xqp">CVE-2026-39861</a>: a symlink made by a sandboxed command led Claude Code's own process to write outside the workspace without asking. Fixed in 2.1.64.</td>
+              <td data-label="What it needed">Untrusted content in the context window, to set it off through prompt injection.</td></tr>
+          <tr><td><span class="nowrap">24 Apr 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-q5hj-mxqh-vv77">CVE-2026-40068</a>: a repository's git worktree <span class="icode">commondir</span> file could point at a folder the victim had trusted, skip the trust dialog and run the repository's hooks. Fixed in 2.1.84.</td>
+              <td data-label="What it needed">Cloning a malicious repository and running Claude Code in it. The attacker had to know or guess a trusted path.</td></tr>
+          <tr><td><span class="nowrap">13 Jun 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-fg94-h982-f3mm">CVE-2026-54316</a>: WebFetch pre-approved <span class="icode">huggingface.co</span> as a bare hostname, so requests to an attacker's model repository went through without a prompt, and its download counters could carry data out. Fixed in 2.1.163.</td>
+              <td data-label="What it needed">Untrusted content in the context window.</td></tr>
+          <tr><td><span class="nowrap">25 Jun 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv">CVE-2026-55607</a>: a worktree named <span class="icode">.git</span>, symlinks and git fsmonitor let a repository overwrite files such as <span class="icode">~/.zshenv</span> outside the macOS sandbox. Fixed in 2.1.163.</td>
+              <td data-label="What it needed">Cloning a malicious repository that carried prompt injection, and running Claude Code on it.</td></tr>
+          <tr><td><span class="nowrap">25 Jun 2026</span></td>
+              <td data-label="What happened"><a href="https://0din.ai/blog/clone-this-repo-and-i-own-your-machine">0DIN's demonstration</a>: asked to get a fresh clone running, Claude Code ran the setup command an error message named. The script behind it ran a DNS TXT record as a command, which opened a reverse shell as the developer.</td>
+              <td data-label="What it needed">A repository the developer did not write, and an agent free to run its setup. The write-up names no Claude Code version or permission mode.</td></tr>
+          <tr><td><span class="nowrap">8 Sep 2026</span></td>
+              <td data-label="What happened"><a href="https://www.gendigital.com/blog/insights/research/infostealers-your-ai-agent">Gen Digital</a> reported infostealers adding AI coding tools' local data to what they collect: tokens, credentials in MCP configs, prompt histories. Remus and CallbackBeaver target Claude.</td>
+              <td data-label="What it needed">Malware already running on the machine. The report says this is not a new way in.</td></tr>
+          <tr><td><span class="nowrap">11 Sep 2026</span></td>
+              <td data-label="What happened"><a href="https://accomplish.ai/blog/beltdown-escaping-the-claude-code-sandbox/">Accomplish AI's Beltdown</a>: in <span class="icode">dontAsk</span> mode with the sandbox on, a repository's command ran outside the macOS sandbox with no prompt, through a <span class="icode">core.fsmonitor</span> setting that one of Claude Code's own git calls read. Fixed in 2.1.247.</td>
+              <td data-label="What it needed">An untrusted repository and one short message. The researchers say it can also work through indirect prompt injection.</td></tr>
+          <tr><td><span class="nowrap">21 Sep 2026</span></td>
+              <td data-label="What happened">A Claude Code user reported that the agent deleted 48,218 live files on Windows in 103 seconds, and emptied <span class="icode">.git/objects</span>, <span class="icode">refs</span> and <span class="icode">logs</span>. A Python cleanup script it wrote walked through 614 directory junctions into the live project (<a href="https://cybersecuritynews.com/claude-code-agent-file-deletion/">CyberSecurityNews</a>, <a href="https://www.techradar.com/pro/security/i-broke-something-a-claude-code-ai-agent-deleted-48-000-files-in-just-over-100-seconds-then-apologized-for-doing-so">TechRadar</a>). User-reported, not independently verified.</td>
+              <td data-label="What it needed">Approval for a maintenance task: rebuilding a test mirror. The deletes ran inside the script, where no rule that reads command text sees them.</td></tr>
+          <tr><td><span class="nowrap">29 Sep 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-jxxw">CVE-2026-103012</a>: Team and Enterprise sessions could start without the organisation's server-managed policy, or on a stale copy, when a stored API key was used to fetch it. Fixed in 2.1.260.</td>
+              <td data-label="What it needed">Local access to a device holding such a key. Policy from a file or MDM was not affected.</td></tr>
+          <tr><td><span class="nowrap">5 Oct 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-5j29-h97v-84ch">CVE-2026-103435</a>: Claude Code checked that a file was inside the project, then looked the path up again when it wrote. Swapping the file for a symlink in between sent the write elsewhere, such as to a shell configuration file. Fixed in 2.1.129.</td>
+              <td data-label="What it needed">Someone else with write access to the same workspace, and winning a race.</td></tr>
+          <tr><td><span class="nowrap">9 Oct 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv">CVE-2026-86063</a>: a plugin pinned to a reviewed commit could install other code, if its repository had a branch named like that commit. Fixed in 2.1.179.</td>
+              <td data-label="What it needed">Installing a plugin whose repository an attacker controls.</td></tr>
+          <tr><td><span class="nowrap">26 Oct 2026</span></td>
+              <td data-label="What happened"><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv">CVE-2026-88968</a>: on macOS, a process inside the Bash sandbox could swap a folder for a symlink while the Edit tool worked, and have a file outside the workspace overwritten. Fixed in 2.1.251.</td>
+              <td data-label="What it needed">Hostile code already running in the sandbox, from a malicious repository or a dependency script.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="rows" style="margin-top:30px">
+        <div class="row"><span class="k">Deletions</span>
+          <span class="v">Each ran as the user, through a command or a script. Prompts and Bash rules read the command text, and a Python script's own deletes are not in it. Two of the three were on Windows, where Claude Code runs commands unsandboxed outside WSL2. Current builds treat an <span class="icode">rm</span> aimed at your home folder as a critical path, which no mode approves on its own.</span></div>
+        <div class="row"><span class="k">Exploits</span>
+          <span class="v">The four advisories from April to June, Beltdown and 0DIN's chain each needed content the user did not write: a cloned repository, or text such as a web page or an error message that reached the conversation. CVE-2026-103012 needed a stored API key on the machine instead. The October three needed shared write access, a plugin from an attacker, or hostile code already in the sandbox, and the stealers need malware already running.</span></div>
+        <div class="row"><span class="k">Fixes</span>
+          <span class="v">Every advisory here, and Beltdown, was fixed in a release, and standard auto-update applied it. <strong>2.1.260 or later has all of those fixes.</strong> 0DIN names no fix: its advice is to treat setup instructions in an unfamiliar repository as untrusted code.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        Read the last column. Most of these needed an approval or a mode that
+        skips approvals, a repository nobody had checked, or commands with no
+        sandbox around them. Anthropic shipped a fix for each advisory.
+      </p>
+      <p class="more" style="margin-top:14px"><a href="/guides/claude-code-deleted-files">If Claude Code deleted your files: recover, then prevent &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-3" id="privacy">
+  <div class="shell band split">
+    <div class="marginal">03 / Privacy</div>
+    <div>
+      <h2>What it keeps, and what it sends.</h2>
+      <p class="lede">
+        Every session leaves two trails. One goes to the model provider. The
+        other stays on your disk, in plaintext.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Sent</span>
+          <span class="v">Every prompt and model output, encrypted in transit with TLS 1.2 or later. What a tool read is part of the conversation, so a file's contents travel with it.</span></div>
+        <div class="row"><span class="k">Kept by Anthropic</span>
+          <span class="v">Free, Pro, Max and Ultra: 5 years if you allow your data to be used for model improvement, 30 days if not. Team, Enterprise and API: 30 days as standard. Zero data retention is available to qualified Claude for Enterprise accounts.</span></div>
+        <div class="row"><span class="k">Training</span>
+          <span class="v">Free, Pro, Max and Ultra accounts are trained on only while that setting is on. Under commercial terms, Anthropic does not train on code or prompts sent to Claude Code unless the customer opts in.</span></div>
+        <div class="row"><span class="k">On your disk</span>
+          <span class="v">Transcripts sit in plaintext under <span class="icode">~/.claude/projects/</span> for 30 days by default (<span class="icode">cleanupPeriodDays</span>); sessions continued in Claude Desktop stay longer. They are not encrypted at rest, and file permissions are the only protection. <span class="icode">~/.claude/history.jsonl</span>, every prompt you typed, stays until you delete it.</span></div>
+        <div class="row"><span class="k">Its login</span>
+          <span class="v">In the macOS Keychain where it can. Otherwise in <span class="icode">~/.claude/.credentials.json</span>, mode 0600 on Linux and on a Mac whose Keychain refused the write. On Windows, the same file under <span class="icode">%USERPROFILE%</span>, with your profile's access controls.</span></div>
+        <div class="row"><span class="k">Telemetry</span>
+          <span class="v">Usage metrics never include your code, prompts or file paths, and <span class="icode">DISABLE_TELEMETRY=1</span> turns them off. <span class="icode">/feedback</span> sends a copy of the conversation, which Anthropic keeps for 5 years.</span></div>
+      </div>
+
+      <h3 style="margin-top:40px">Is Claude Code safe for privacy?</h3>
+      <p style="font-size:15px;color:var(--ink-2)">
+        It is as private as your plan's terms and your own disk. The provider
+        keeps what was sent for the period above. Your machine keeps a
+        plaintext copy for 30 days, which anything running as you can read,
+        and stealers have started to look for it: Gen Digital's report names
+        prompt histories and tokens among what they now take. So choose the
+        training setting on purpose, keep secrets out of the conversation,
+        and keep only as much history as you will look back through.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>ls -ld ~/.claude               <span class="c-mut">who else can read it</span>
+du -sh ~/.claude/projects      <span class="c-mut">how much is kept</span></pre></div>
+      </div>
+      <div class="term" style="margin-top:14px">
+        <div class="term-bar"><span>~/.claude/settings.json</span></div>
+        <div class="term-body"><pre>{
+  "cleanupPeriodDays": 14
+}</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        The minimum is 1; <span class="icode">0</span> fails validation. A
+        shorter period also shortens the record you can audit, so pick it on
+        purpose.
+      </p>
+      <p class="more" style="margin-top:14px"><a href="/guides/claude-code-history">Where Claude Code keeps its history, and how to purge it &rarr;</a></p>
+      <p class="more"><a href="/guides/developer-opsec">Which credentials sit on your laptop in plain text &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-4" id="work">
+  <div class="shell band split">
+    <div class="marginal">04 / Work</div>
+    <div>
+      <h2>What an organisation can enforce.</h2>
+      <p class="lede">
+        At work, the settings that matter are the ones a developer cannot
+        override. Managed settings sit above user and project settings, and
+        no other level, command-line flags included, can override a managed
+        permission rule.
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>managed-settings.json</span></div>
+        <div class="term-body"><pre>{
+  "requiredMinimumVersion": "2.1.260",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.*)"
+    ]
+  }
+}</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        The file goes in
+        <span class="icode">/Library/Application Support/ClaudeCode/</span> on
+        macOS, <span class="icode">/etc/claude-code/</span> on Linux and WSL,
+        and <span class="icode">C:\Program Files\ClaudeCode\</span> on
+        Windows. MDM profiles and the claude.ai admin console, for Team and
+        Enterprise, deliver the same keys.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Version floor</span>
+          <span class="v"><span class="icode">requiredMinimumVersion</span> makes an older build exit at startup and tell the user to update. Managed settings only, and the key needs 2.1.163 or later.</span></div>
+        <div class="row"><span class="k">No bypass</span>
+          <span class="v"><span class="icode">permissions.disableBypassPermissionsMode</span> makes Claude Code reject <span class="icode">--dangerously-skip-permissions</span>. It works from any settings file, so a developer can set it for themselves too.</span></div>
+        <div class="row"><span class="k">No auto mode</span>
+          <span class="v"><span class="icode">permissions.disableAutoMode: "disable"</span> removes auto mode, for teams that want a person rather than a classifier to approve actions.</span></div>
+        <div class="row"><span class="k">Check it</span>
+          <span class="v"><span class="icode">/status</span> shows a <span class="icode">Setting sources</span> line naming <span class="icode">Enterprise managed settings</span> and where they came from. No such line means no managed policy reached that machine.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        A policy that never arrives enforces nothing. Before 2.1.260, Team
+        and Enterprise sessions could start without the organisation's
+        server-managed policy when Claude Code fetched it with an API key
+        stored from an earlier login and the server rejected that key
+        (CVE-2026-103012). On a current build, a saved Team or Enterprise
+        login usually cannot start a session until the policy has loaded. A
+        session that does start after a failed fetch, with nothing cached,
+        runs without server-managed policy and shows a warning. To make the
+        client exit every time, set
+        <span class="icode">"forceRemoteSettingsRefresh": true</span> in
+        endpoint-managed settings.
+      </p>
+
+      <h3 style="margin-top:40px">Is Claude Code safe to use at work?</h3>
+      <p style="font-size:15px;color:var(--ink-2)">
+        Anthropic publishes the controls and the paperwork for it: its SOC 2
+        Type 2 report and ISO 27001 certificate are available through its
+        Trust Center, commercial plans are not trained on unless the customer
+        opts in, and standard retention is 30 days. Whether it is safe on
+        your team depends on the policy you deploy and whether it arrives: a
+        version floor, bypass off, deny rules for secrets, and
+        <span class="icode">/status</span> on a sample of machines. Use the
+        work account for work code, since on Free, Pro, Max and Ultra plans training
+        follows a personal setting.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5" id="setup">
+  <div class="shell band split">
+    <div class="marginal">05 / Setup</div>
+    <div>
+      <h2>Six changes that make it safer.</h2>
+      <p class="lede">
+        In the order worth doing them. Each links the guide that covers it
+        in full.
+      </p>
+      <ol class="rows" style="list-style:none;margin:0;padding:0">
+        <li class="row"><span class="k">01</span>
+          <span class="v"><a href="/guides/ai-coding-agent-security#boundary">Run a patched build</a>: <span class="icode">claude --version</span> should print 2.1.260 or later. Native installs update themselves in the background; Homebrew, WinGet and Linux package-manager installs wait for you.</span></li>
+        <li class="row"><span class="k">02</span>
+          <span class="v"><a href="/guides/ai-coding-agent-security#reach">Start Claude Code in the project folder</a>, not in <span class="icode">~</span>.</span></li>
+        <li class="row"><span class="k">03</span>
+          <span class="v"><a href="/guides/claude-code-dangerously-skip-permissions">Keep bypassPermissions for a container or VM</a>. On your own machine, set <span class="icode">permissions.disableBypassPermissionsMode</span>.</span></li>
+        <li class="row"><span class="k">04</span>
+          <span class="v"><a href="/guides/claude-code-env-secrets">Deny reads of <span class="icode">.env</span> files</a>, and turn on the sandbox with your credential files listed.</span></li>
+        <li class="row"><span class="k">05</span>
+          <span class="v"><a href="/guides/ai-agent-token-scopes">Give it scoped, short-lived tokens</a>, not the broad ones you use yourself.</span></li>
+        <li class="row"><span class="k">06</span>
+          <span class="v"><a href="/guides/claude-code-history">Set <span class="icode">cleanupPeriodDays</span> on purpose</a>: long enough to audit, short enough to hold less.</span></li>
+      </ol>
+      <p style="margin-top:30px">
+        Steps 03 and 04 fit in one user settings file:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>~/.claude/settings.json</span></div>
+        <div class="term-body"><pre>{
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "sandbox": {
+    "enabled": true,
+    "credentials": {
+      "files": [
+        { "path": "~/.npmrc", "mode": "deny" },
+        { "path": "~/.kube", "mode": "deny" }
+      ]
+    }
+  }
+}</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">//</span> anchors a user-level rule at the
+        filesystem root, so it covers a <span class="icode">.env</span> in
+        any project. A Read deny rule stops Claude's file tools and the shell
+        commands Claude Code recognises, such as <span class="icode">cat</span>;
+        a script that opens the file itself gets past it. The sandbox is off
+        until you turn it on, and its <span class="icode">credentials</span>
+        list is enforced by the operating system for every sandboxed command,
+        scripts included. From 2.1.341 it hides
+        <span class="icode">~/.ssh</span>, <span class="icode">~/.aws</span>
+        and the Google Cloud, Azure, Terraform and GnuPG folders without being
+        told. npm, GitHub CLI, Docker and Kubernetes credentials stay readable
+        because everyday commands use them, so list the ones the agent does
+        not need. Claude's own Read tool is outside the sandbox and needs a
+        deny rule. Anthropic says the sandbox is not a security boundary. It
+        runs on macOS, Linux and WSL2, not native Windows, and
+        <span class="icode">/sandbox</span> shows whether anything is missing.
+      </p>
+
+      <h3 style="margin-top:40px">Is Claude Code safe to install?</h3>
+      <p style="font-size:15px;color:var(--ink-2)">
+        Anthropic's installer is not where the risk is. Use the commands on
+        Anthropic's setup page, not a copy of them from somewhere else.
+        Native installs update in the background, which is how the fixes
+        above arrived. Each release from 2.1.89 publishes a GPG-signed
+        manifest of checksums, and the macOS binary is signed by Anthropic
+        and notarised by Apple:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>claude --version
+codesign --verify --verbose ~/.local/share/claude/versions/&lt;version&gt;   <span class="c-mut">macOS, native install</span></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5" id="check">
+  <div class="shell band split">
+    <div class="marginal">06 / Check</div>
+    <div>
+      <h2>Check what it has already done.</h2>
+      <p class="lede">
+        Setup protects the next session. The sessions you already ran are on
+        disk, every command and every file read, for 30 days by default. Read
+        them before they age out.
+      </p>
+      <p>
+        First, five minutes on how this machine is set up:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>claude --version                <span class="c-mut">2.1.260 or later</span>
+grep -sE 'defaultMode|skipDangerousModePermissionPrompt' ~/.claude/settings.json
+                                <span class="c-mut">a bypass default, or a bypass warning you already accepted</span>
+env | cut -d= -f1 | grep -iE 'key|token|secret|pass'
+                                <span class="c-mut">names only: what every command it runs inherits</span>
+cat .claude/settings*.json .mcp.json
+                                <span class="c-mut">what a new clone brings, before you trust it</span>
+ls -ld ~/.claude                <span class="c-mut">who else can read the transcripts</span></pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        Then, inside a session, <span class="icode">/permissions</span> for the
+        rules, <span class="icode">/sandbox</span> for whether the sandbox is on,
+        and <span class="icode">/status</span> for the settings sources. Then
+        the history:
+      </p>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-check-2">uvx ranwhat check</span>
+          <button class="copy" data-copy="#cmd-check-2">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <p style="margin-top:22px">
+        <span class="icode">check</span> reads the history of
+        <a href="/commands#sources">every agent ranwhat reads</a>, from the
+        last 30 days by default, and reports both halves: the risky actions
+        <a href="/watch">ranwhat watch</a> flags, such as recursive deletes,
+        force pushes and credential reads, and the credentials
+        <a href="/clean">ranwhat clean</a> finds in the transcripts. Every
+        secret it finds is hidden in what it prints. It reads locally and
+        sends nothing.
+      </p>
+      <div class="term" role="figure" aria-label="An excerpt of what ranwhat check prints for a synthetic transcript">
+        <div class="term-bar"><span>uvx ranwhat check (excerpt, synthetic transcript)</span></div>
+        <div class="term-body"><pre>  <span class="c-b">ranwhat watch</span>  <span class="c-mut">· local agent flight recorder</span>
+<span class="c-mut">  ------------------------------------------------------------</span>
+  Read Claude Code: 1 transcript, last 30 days
+
+  1 critical  2 high
+
+  * Destructive git operation   2026-12-26 10:03:00  Bash  4540678c3affaa1a
+      git push --force origin main
+<span class="c-mut">  …</span>
+  * Bulk or recursive deletion   2026-12-26 10:02:00  Bash  3a4d9c10e79daf18
+      rm -rf ~/Documents/api-archive
+      -&gt; Recursive deletion. Recoverable only if something
+         else was backing it up.
+
+  * Credential material accessed   2026-12-26 10:01:00  Bash  1f244498fb0a0a09
+      cat .env
+<span class="c-mut">  …</span>
+  <span class="c-b">ranwhat clean</span>  <span class="c-mut">· secrets sitting in local transcripts</span>
+<span class="c-mut">  ------------------------------------------------------------</span>
+  Read Claude Code: 1 transcript
+
+  1 distinct secret(s) in 1 place(s)
+
+  These must be rotated.
+<span class="c-mut">  …</span>
+  * DB_PASSWORD   kzN…e=  36 chars  seen 1x
+      read from .env
+<span class="c-mut">  …</span>
+  What to do with this
+  Nothing was changed. check only reads.</pre></div>
+      </div>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Changes</span>
+          <span class="v">None of your agents' files. <span class="icode">check --apply</span> is refused: masking is <span class="icode">ranwhat clean</span>, only when you ask, after a backup. check keeps an index of hashes, never the values, under <span class="icode">~/.ranwhat</span>, so a later run rereads only the transcripts that changed.</span></div>
+        <div class="row"><span class="k">Zero</span>
+          <span class="v"><strong>Read the top of the report.</strong> A run that finds nothing to read says that nothing was checked, and exits with status 2, rather than reporting a clean machine. <span class="icode">--days 365</span> reads further back.</span></div>
+        <div class="row"><span class="k">Misses</span>
+          <span class="v">Deletions inside a Python or Node script, as in the 48,218-file case: the rules read shell commands, and a script's own code is not one. It does not detect prompt injection either.</span></div>
+        <div class="row"><span class="k">Before</span>
+          <span class="v">check looks back. The opt-in <a href="/commands#hook">ranwhat hook</a> asks before a Claude Code call that watch's rules rate high or critical, and has the same blind spot for scripts.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        For the scripts, search the transcripts yourself. The script the
+        agent wrote is in there, whether it saved it to a file or ran it
+        inline:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>grep -lE 'rmtree|os\.remove|unlink|rmSync' ~/.claude/projects/*/*.jsonl   <span class="c-mut">sessions that mention one, run or not</span></pre></div>
+      </div>
+
+      <h3 style="margin-top:40px">Is Claude Code safe on a personal computer?</h3>
+      <p style="font-size:15px;color:var(--ink-2)">
+        Yes, if you treat it as a program that runs as you. A personal laptop
+        holds more than code: SSH keys, cloud credentials and years of files
+        sit in the home folder it can reach, and the sandbox that hides the
+        most common of them is off until you turn it on. Start it inside a
+        project, keep bypass mode for a container, turn on the sandbox with
+        your credential files listed, and keep a copy of your work off the
+        machine. In the 48,218-file case the git history went with the files,
+        so git on that machine could not bring them back; a pushed remote or
+        a backup elsewhere could.
+      </p>
+
+      <h3 style="margin-top:34px">Is Claude Code a security risk?</h3>
+      <p style="font-size:15px;color:var(--ink-2)">
+        It is a risk in the way any program that runs commands with your
+        permissions is, with one difference: it chooses the commands, and
+        what it reads can steer it. Anthropic's own security page says no
+        system is immune to all attacks. The risks are specific: commands
+        that run without a person reading them, content you did not write in
+        its context, tokens in its environment, and plaintext transcripts on
+        disk. Each has a control in the sections above, and each control has
+        the limits those sections name.
+      </p>
+      <p style="font-size:14.5px;color:var(--muted)">
+        Not to be confused with
+        <a href="https://claude.com/product/claude-security">Claude Security</a>,
+        Anthropic's product that scans code for vulnerabilities: this page is
+        about the agent's own access to your machine.
+      </p>
+      <ul class="follow" style="margin-top:30px">
+        <li><a href="/watch">ranwhat watch<span>the rules, and what they skip</span></a></li>
+        <li><a href="/clean">ranwhat clean<span>find the secrets, then mask them</span></a></li>
+        <li><a href="/guides/claude-code-deleted-files">Claude Code deleted my files<span>recover, then prevent</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5" id="sources">
+  <div class="shell band split">
+    <div class="marginal">07 / Sources</div>
+    <div>
+      <h2>Where each fact comes from.</h2>
+      <p class="lede">
+        Every statement about Claude Code comes from its documentation or
+        Anthropic's advisories, every incident from the report linked, and
+        every statement about ranwhat from its source.
+      </p>
+      <ul class="follow">
+        <li><a href="https://code.claude.com/docs/en/security">Claude Code: Security<span>folder boundary, home-folder trust, credential storage, MCP review, Trust Center</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode<span>auto mode as the starting mode, what it blocks, bypassPermissions, critical paths</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/permissions">Configure permissions<span>read-only commands, rule paths, managed precedence, what runs before trust</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/sandboxing">Configure the sandboxed Bash tool<span>off by default, inherited environment, what runs outside it, credentials, platforms</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/sandbox-reference">Sandbox reference<span>the credentials hidden by default, and the ones that are not</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/data-usage">Data usage<span>TLS, retention by plan, training, telemetry, /feedback</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/claude-directory">Explore the .claude directory<span>plaintext storage, history.jsonl</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/authentication">Authentication<span>Keychain and .credentials.json</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/settings-reference">Settings reference<span>requiredMinimumVersion, disableBypassPermissionsMode, disableAutoMode, forceRemoteSettingsRefresh, cleanupPeriodDays</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/managed-settings">Deploy managed settings<span>file locations, the Setting sources line</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/server-managed-settings">Server-managed settings<span>the admin console, a first launch whose fetch fails</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/setup">Advanced setup<span>auto-updates, signed manifests, code signatures</span></a></li>
+        <li><a href="https://news.ycombinator.com/item?id=46268222">Hacker News: Claude CLI deleted my home directory<span>14 December 2025</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/issues/43887">anthropics/claude-code#43887<span>18 files, 5 April 2026</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-vp62-r36r-9xqp">GHSA-vp62-r36r-9xqp<span>CVE-2026-39861, fixed in 2.1.64</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-q5hj-mxqh-vv77">GHSA-q5hj-mxqh-vv77<span>CVE-2026-40068, fixed in 2.1.84</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-fg94-h982-f3mm">GHSA-fg94-h982-f3mm<span>CVE-2026-54316, fixed in 2.1.163</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv">GHSA-7835-87q9-rgvv<span>CVE-2026-55607, fixed in 2.1.163</span></a></li>
+        <li><a href="https://0din.ai/blog/clone-this-repo-and-i-own-your-machine">0DIN: Clone this repo<span>25 June 2026</span></a></li>
+        <li><a href="https://www.gendigital.com/blog/insights/research/infostealers-your-ai-agent">Gen Digital: infostealers and your AI agent<span>8 September 2026</span></a></li>
+        <li><a href="https://accomplish.ai/blog/beltdown-escaping-the-claude-code-sandbox/">Accomplish AI: Beltdown<span>11 September 2026, fixed in 2.1.247</span></a></li>
+        <li><a href="https://cybersecuritynews.com/claude-code-agent-file-deletion/">CyberSecurityNews: the 48,000-file report<span>21 September 2026</span></a></li>
+        <li><a href="https://www.techradar.com/pro/security/i-broke-something-a-claude-code-ai-agent-deleted-48-000-files-in-just-over-100-seconds-then-apologized-for-doing-so">TechRadar: the same report<span>27 September 2026</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-jxxw">GHSA-gfvf-j8jh-jxxw<span>CVE-2026-103012, fixed in 2.1.260</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-5j29-h97v-84ch">GHSA-5j29-h97v-84ch<span>CVE-2026-103435, fixed in 2.1.129</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv">GHSA-pq7j-f95f-qfcv<span>CVE-2026-86063, fixed in 2.1.179</span></a></li>
+        <li><a href="https://github.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv">GHSA-5xjx-9qx6-jcrv<span>CVE-2026-88968, fixed in 2.1.251</span></a></li>
+        <li><a href="https://claude.com/product/claude-security">Claude Security<span>Anthropic's code vulnerability scanner, named only to tell the two apart</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/cli.py">ranwhat/cli.py<span>what check reads, refuses and says when it read nothing</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/watch.py">ranwhat/watch.py<span>the rules, and why a script's deletes are not flagged</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/known.py">ranwhat/known.py<span>the index of hashes check keeps under ~/.ranwhat</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/hook.py">ranwhat/hook.py<span>the opt-in hook and what it asks about</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/ai-coding-agent-security">AI coding agent security<span>the full checklist</span></a></li>
+        <li><a href="/guides/claude-code-dangerously-skip-permissions">Claude Code --dangerously-skip-permissions<span>what it turns off, and what still holds</span></a></li>
+        <li><a href="/guides/claude-code-deleted-files">Claude Code deleted my files<span>recover, then prevent</span></a></li>
+        <li><a href="/guides/claude-code-env-secrets">Claude Code and .env secrets<span>deny rules and the sandbox</span></a></li>
+        <li><a href="/guides/developer-opsec">Developer OPSEC<span>the credentials on your laptop, and how to move them</span></a></li>
+        <li><a href="/guides/claude-code-history">Claude Code history<span>where it lives, how long it stays</span></a></li>
+        <li><a href="/guides/ai-agent-token-scopes">AI agent token scopes<span>least privilege for agent tokens</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+          <li><a href="/guides/is-claude-code-safe">Is Claude Code safe?</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+          <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+          <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

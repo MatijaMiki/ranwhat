@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code --dangerously-skip-permissions, safely | ranwhat</title>
+<meta name="description" content="YOLO mode skips Claude Code's prompts, not its deny rules. What bypassPermissions still blocks, how it compares with auto mode, and a deny list to paste.">
+<link rel="canonical" href="https://ranwhat.com/guides/claude-code-dangerously-skip-permissions">
+<meta name="ai-summary" content="YOLO mode skips Claude Code's prompts, not its deny rules. What bypassPermissions still blocks, how it compares with auto mode, and a deny list to paste.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/claude-code-dangerously-skip-permissions.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="og:url" content="https://ranwhat.com/guides/claude-code-dangerously-skip-permissions">
+<meta property="og:title" content="Claude Code --dangerously-skip-permissions, safely | ranwhat">
+<meta property="og:description" content="YOLO mode skips Claude Code's prompts, not its deny rules. What bypassPermissions still blocks, how it compares with auto mode, and a deny list to paste.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Claude Code --dangerously-skip-permissions, safely | ranwhat">
+<meta name="twitter:description" content="YOLO mode skips Claude Code's prompts, not its deny rules. What bypassPermissions still blocks, how it compares with auto mode, and a deny list to paste.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/claude-code-dangerously-skip-permissions#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Claude Code --dangerously-skip-permissions: what it turns off, and what still holds","description":"YOLO mode skips Claude Code's prompts, not its deny rules. What bypassPermissions still blocks, how it compares with auto mode, and a deny list to paste.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/claude-code-dangerously-skip-permissions","about":[{"@type":"Thing","name":"Claude Code"},{"@type":"Thing","name":"Permission modes"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Skip permissions","item":"https://ranwhat.com/guides/claude-code-dangerously-skip-permissions"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/claude-code-dangerously-skip-permissions" aria-current="page">Skip permissions</a></li>
+    <li><a href="/guides/is-claude-code-safe">Is it safe?</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+    <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+    <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Skip permissions</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of the <a href="/guides/ai-coding-agent-security">AI coding agent security checklist</a></p>
+    <h1>Claude Code <span class="nowrap">--dangerously</span>-skip-permissions: what it turns off, and what still holds</h1>
+    <p class="lede">
+      The flag is the same as <span class="icode">--permission-mode bypassPermissions</span>,
+      the mode people call YOLO mode. It removes the prompts. It does not
+      remove your deny rules, or the guard on deleting your home folder. And
+      from v2.1.283, a new terminal session starts in auto mode anyway,
+      whenever auto mode is available to you.
+    </p>
+    <div class="rows" style="margin-top:30px">
+      <div class="row"><span class="k">Turns off</span>
+        <span class="v">Permission prompts, the guard on protected files such as <span class="icode">.git</span>, <span class="icode">.claude</span> and <span class="icode">.zshrc</span>, and your allow rules, which have nothing left to allow.</span></div>
+      <div class="row"><span class="k">Still holds</span>
+        <span class="v">Deny rules, ask rules, the prompt before <span class="icode">rm</span> on a critical path such as <span class="icode">~</span>, and a <span class="icode">PreToolUse</span> hook that refuses the call.</span></div>
+      <div class="row"><span class="k">Use it in</span>
+        <span class="v">A container, a VM or Anthropic's sandbox runtime, as a non-root user. Anthropic's documentation says isolated environments only.</span></div>
+    </div>
+    <p class="mono" style="margin:22px 0 0;font-size:12px;color:var(--faint)">
+      Checked against the Claude Code documentation and ranwhat 0.10.0's source, both listed under Sources. Published <time datetime="2026-12-28">28 December 2026</time>.
+    </p>
+  </div>
+</section>
+
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Turns off</div>
+    <div>
+      <h2>What bypass mode turns off</h2>
+      <p class="lede">
+        Permission prompts and safety checks, so tool calls run at once.
+        Anthropic's documentation says to use it only in isolated
+        environments with no internet access, such as a container or a VM,
+        because prompt injection and unintended actions go unchecked.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Prompts</span>
+          <span class="v">Every routine prompt: file edits, shell commands, network requests. Allow rules have no effect, since everything is already allowed.</span></div>
+        <div class="row"><span class="k">Protected paths</span>
+          <span class="v">Writes to the files below, which the other modes prompt for, send to the classifier or deny. Bypass allows them without asking.</span></div>
+        <div class="row"><span class="k">Plan mode</span>
+          <span class="v">In an interactive terminal session where bypass is available, plan mode's blocks are not enforced. An edit Claude tries while planning just runs.</span></div>
+        <div class="row"><span class="k">Sandbox exits</span>
+          <span class="v">With the Bash sandbox on, a command it blocked can be retried outside it, and a connection to a host you have not allowed goes through, both without a prompt. Section 04 closes both.</span></div>
+      </div>
+
+      <h3 style="margin-top:40px">The protected paths it stops guarding</h3>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Kind</th><th>Paths</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Folders</strong></td>
+              <td data-label="Paths"><code>.git</code>, <code>.config/git</code>, <code>.vscode</code>, <code>.idea</code>, <code>.husky</code>, <code>.cargo</code>, <code>.devcontainer</code>, <code>.yarn</code>, <code>.mvn</code>, <code>.claude</code> (apart from a few of Claude Code's own working folders), and any folder loaded with <code>--plugin-dir</code></td></tr>
+          <tr><td><strong>Shell</strong></td>
+              <td data-label="Paths"><code>.bashrc</code>, <code>.bash_profile</code>, <code>.bash_login</code>, <code>.bash_aliases</code>, <code>.bash_logout</code>, <code>.zshrc</code>, <code>.zprofile</code>, <code>.zshenv</code>, <code>.zlogin</code>, <code>.zlogout</code>, <code>.profile</code>, <code>.envrc</code></td></tr>
+          <tr><td><strong>Git and hooks</strong></td>
+              <td data-label="Paths"><code>.gitconfig</code>, <code>.gitmodules</code>, <code>.pre-commit-config.yaml</code>, <code>lefthook.yml</code>, <code>lefthook.yaml</code>, <code>.lefthook.yml</code>, <code>.lefthook.yaml</code></td></tr>
+          <tr><td><strong>Packages</strong></td>
+              <td data-label="Paths"><code>.npmrc</code>, <code>.yarnrc</code>, <code>.yarnrc.yml</code>, <code>.pnp.cjs</code>, <code>.pnp.loader.mjs</code>, <code>.pnpmfile.cjs</code>, <code>bunfig.toml</code>, <code>.bunfig.toml</code></td></tr>
+          <tr><td><strong>Build</strong></td>
+              <td data-label="Paths"><code>.bazelrc</code>, <code>.bazelversion</code>, <code>.bazeliskrc</code>, <code>gradle-wrapper.properties</code>, <code>maven-wrapper.properties</code>, <code>.devcontainer.json</code>, <code>.ripgreprc</code>, <code>pyrightconfig.json</code></td></tr>
+          <tr><td><strong>Agents</strong></td>
+              <td data-label="Paths"><code>.mcp.json</code>, <code>.claude.json</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Claude Code guards them to prevent accidental corruption of repository
+        state and of its own configuration. Most are also files another
+        program runs or loads later: your next shell, your next commit, Claude
+        Code's next start. Section 05 puts the ones that matter most behind a
+        deny rule.
+      </p>
+
+      <h3 style="margin-top:40px">How it gets switched on</h3>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Way</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>claude --dangerously-skip-permissions</code></td>
+              <td data-label="What it does">Starts in bypass. The same as <span class="icode">--permission-mode bypassPermissions</span>.</td></tr>
+          <tr><td><code>claude --allow-dangerously-skip-permissions</code></td>
+              <td data-label="What it does">Adds bypass to the <span class="icode">Shift+Tab</span> cycle without starting in it.</td></tr>
+          <tr><td><code>"defaultMode": "bypassPermissions"</code></td>
+              <td data-label="What it does">Every session starts in bypass. Read from user settings, a <span class="icode">--settings</span> file or managed settings.</td></tr>
+          <tr><td><strong>VS Code, Desktop</strong></td>
+              <td data-label="What it does">Each has its own toggle: <strong>Allow dangerously skip permissions</strong> in the extension's settings, <strong>Allow bypass permissions mode</strong> in Desktop on Pro and Max. On Team and Enterprise, organisation policy decides for Desktop.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:22px">
+        A session started without any of these cannot switch into bypass
+        later. Accepting the warning dialog the first time writes
+        <span class="icode">"skipDangerousModePermissionPrompt": true</span>
+        to <span class="icode">~/.claude/settings.json</span>; remove the key
+        to see the dialog again.
+      </p>
+
+      <h3 style="margin-top:40px">When the flag does not work</h3>
+      <div class="rows">
+        <div class="row"><span class="k">Project settings</span>
+          <span class="v"><span class="icode">"defaultMode": "bypassPermissions"</span> in a project's <span class="icode">.claude/settings.json</span> or <span class="icode">settings.local.json</span> does not take effect, and the session starts in Manual mode, so a repository you clone cannot switch it on. Before v2.1.257 it worked from any file.</span></div>
+        <div class="row"><span class="k">Root</span>
+          <span class="v">On Linux and macOS, Claude Code refuses to start in this mode as root or under <span class="icode">sudo</span>: <span class="icode">--dangerously-skip-permissions cannot be used with root/sudo privileges for security reasons</span>. Inside a sandbox it recognises, the check is skipped.</span></div>
+        <div class="row"><span class="k">Refused</span>
+          <span class="v">A session started with <span class="icode">--restricted</span> (v2.1.248 or later) refuses bypass, and so does every session while a settings file sets <span class="icode">permissions.disableBypassPermissionsMode</span>, perhaps your organisation's.</span></div>
+        <div class="row"><span class="k">Cloud</span>
+          <span class="v">Cloud sessions do not offer bypass, and ignore it as a <span class="icode">defaultMode</span>.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Still holds</div>
+    <div>
+      <h2>What still holds in bypass mode</h2>
+      <p class="lede">
+        Bypass skips the prompts. It does not skip the rules you wrote, or a
+        short list of checks Claude Code applies in every mode.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Deny rules</span>
+          <span class="v">Block in every mode, bypass included. One exception the documentation gives: a mod you install that handles <span class="icode">tool.check</span> can approve a call a deny rule refuses, unless the machine has managed settings or you are signed in on a Team or Enterprise plan.</span></div>
+        <div class="row"><span class="k">Ask rules</span>
+          <span class="v">An explicit ask rule, such as <span class="icode">Bash(git push *)</span>, still prompts.</span></div>
+        <div class="row"><span class="k">Critical paths</span>
+          <span class="v"><span class="icode">rm</span> or <span class="icode">rmdir</span> aimed at the filesystem root, a top-level directory such as <span class="icode">/Users</span>, your home directory, a Windows drive root, or your working directory or a parent of it. No allow rule approves it. From v2.1.281, bypass asks in the terminal with a two-minute countdown and denies the command if it runs out. After three run out unanswered, it denies the rest at once until you next send a message. In the VS Code panel, the Desktop app and <span class="icode">claude -p</span>, bypass denies it outright.</span></div>
+        <div class="row"><span class="k">The exception</span>
+          <span class="v"><span class="icode">CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1</span> (v2.1.311 or later) removes that prompt too, so <span class="icode">rm -rf ~</span> just runs. It is read only from the shell that starts Claude Code, not from a settings file, and Claude Code prints a line at startup when it is set. A deny or ask rule for Bash, Edit or Read keeps the prompt on, so the list in section 05 does.</span></div>
+        <div class="row"><span class="k">Outside reads</span>
+          <span class="v">With <span class="icode">permissions.blockReadsOutsideWorkingDirectories</span> on, the file tools refuse reads outside the working directories, and Bash commands that read there prompt. v2.1.257 or later.</span></div>
+        <div class="row"><span class="k">Outside writes</span>
+          <span class="v"><span class="icode">permissions.blockWritesOutsideWorkingDirectories</span> makes the Write, Edit and NotebookEdit tools refuse paths outside the working directories in every mode. Shell commands, MCP tools and hooks are not covered. v2.1.314 or later.</span></div>
+        <div class="row"><span class="k">PowerShell</span>
+          <span class="v"><span class="icode">Remove-Item</span> on a system path, such as a drive root or your home directory, or on a wildcard such as <span class="icode">*</span>, is denied without asking. From v2.1.283, so are <span class="icode">rd</span>, <span class="icode">del</span> and the like on system paths through <span class="icode">cmd</span>.</span></div>
+        <div class="row"><span class="k">Hooks</span>
+          <span class="v">A <span class="icode">PreToolUse</span> hook that returns deny prevents the call. Section 06.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        The critical-path guard also reads inside subshells and
+        <span class="icode">bash -c</span> scripts, so
+        <span class="icode">bash -c 'rm -rf ~'</span> is caught too. In a
+        <span class="icode">claude -p</span> run with the flag, where nobody
+        can answer, the calls that would still prompt are denied instead.
+      </p>
+      <div class="note" style="margin-top:26px">
+        <h3>What does not hold</h3>
+        <p>A line in <span class="icode">CLAUDE.md</span> saying never delete
+           anything, or "don't push" in the chat. Claude Code's permissions
+           documentation says the rules are enforced by Claude Code, not by
+           the model: your prompt and <span class="icode">CLAUDE.md</span>
+           shape what Claude tries, not what Claude Code allows.</p>
+      </div>
+
+      <h3 style="margin-top:40px">What the critical-path guard does not cover</h3>
+      <p>
+        The guard looks at where an <span class="icode">rm</span> points, not
+        how much it removes. Anything under your home folder that is not your
+        working directory or one of its parents is fair game:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>rm -rf ~                   <span class="c-mut"># critical: prompts, even in bypass</span>
+rm -rf "$DIR"/*            <span class="c-mut"># critical: an empty $DIR makes it rm -rf /*</span>
+rm -rf ~/Documents         <span class="c-mut"># not critical, unless you work inside it: runs</span>
+rm -rf ../other-project    <span class="c-mut"># not critical: runs</span>
+python3 cleanup.py         <span class="c-mut"># not an rm at all: runs</span></pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        A directory added with <span class="icode">--add-dir</span> counts
+        only for a glob beneath it. The documentation's own example:
+        <span class="icode">rm -rf &lt;dir&gt;</span> on the directory itself
+        does not trigger the check. If something has gone already, see
+        <a href="/guides/claude-code-deleted-files">Claude Code deleted my
+        files</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Auto mode</div>
+    <div>
+      <h2>Auto mode, and how it compares</h2>
+      <p class="lede">
+        Auto mode is not bypass under a new name. A second model, the
+        classifier, reviews each action instead of you. From v2.1.283 it is
+        where a new terminal or VS Code session starts, when your model and
+        organisation allow it.
+      </p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Mode</th><th>Runs without asking</th><th>Who decides</th><th>Still prompts or blocks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Manual</strong> (<code>default</code>)</td>
+              <td data-label="Runs without asking">Reads, and a built-in set of read-only commands</td>
+              <td data-label="Who decides">You, at each prompt</td>
+              <td data-label="Still prompts or blocks">Everything else prompts. Deny rules block.</td></tr>
+          <tr><td><code>acceptEdits</code></td>
+              <td data-label="Runs without asking">Reads, file edits, and <span class="icode">mkdir</span>, <span class="icode">touch</span>, <span class="icode">rm</span>, <span class="icode">rmdir</span>, <span class="icode">mv</span>, <span class="icode">cp</span> and <span class="icode">sed</span> inside the working directories</td>
+              <td data-label="Who decides">You, for the rest</td>
+              <td data-label="Still prompts or blocks">Other commands, outside paths, protected paths and critical-path removals prompt. Deny rules block.</td></tr>
+          <tr><td><code>auto</code></td>
+              <td data-label="Runs without asking">Whatever the classifier approves</td>
+              <td data-label="Who decides">The classifier</td>
+              <td data-label="Still prompts or blocks">Its block list is refused. Ask rules, a hook's ask and critical-path removals prompt. Deny rules block.</td></tr>
+          <tr><td><code>bypassPermissions</code></td>
+              <td data-label="Runs without asking">Everything</td>
+              <td data-label="Who decides">Nobody</td>
+              <td data-label="Still prompts or blocks">Deny rules block. The checks in section 02 prompt or deny.</td></tr>
+          <tr><td><code>dontAsk</code></td>
+              <td data-label="Runs without asking">Reads, read-only commands, and what your allow rules or a <span class="icode">PreToolUse</span> hook approve</td>
+              <td data-label="Who decides">Your allow list</td>
+              <td data-label="Still prompts or blocks">Everything else is denied without a prompt, ask rules included.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 style="margin-top:40px">What the classifier blocks by default</h3>
+      <p>
+        The default list is long. Six entries matter most here: downloading
+        and running code, as in <span class="icode">curl | bash</span>; force
+        push; &ldquo;Irreversibly destroying files that existed before the
+        session&rdquo;; <span class="icode">git reset --hard</span> and other
+        commands that throw away uncommitted work; &ldquo;Printing a live
+        credential or token into the transcript or a file&rdquo;; and
+        launching an agent loop with
+        <span class="icode">--dangerously-skip-permissions</span>.
+        <span class="icode">claude auto-mode defaults</span> prints the whole
+        list as JSON.
+      </p>
+      <p>
+        A boundary you state in the chat, such as "don't push", also counts
+        as a block. It is not stored as a rule: the classifier re-reads the
+        transcript, so compaction can drop it. For a hard guarantee, the
+        documentation says to write a deny rule.
+      </p>
+
+      <h3 style="margin-top:40px">How safe is auto mode?</h3>
+      <p>
+        Safer than bypass, and not a guarantee. Anthropic's own warning says
+        it &ldquo;does not guarantee safety&rdquo;.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Helps</span>
+          <span class="v">The classifier judges the action from your messages, your <span class="icode">CLAUDE.md</span> and the tool calls, and a separate check scans tool results for suspicious content before Claude reads them. Broad allow rules such as <span class="icode">Bash(*)</span> are dropped while it is on. After 3 blocks in a row, or 20 in total, it goes back to prompting.</span></div>
+        <div class="row"><span class="k">Allows</span>
+          <span class="v">By default: file operations in your working directory, reading <span class="icode">.env</span> and sending credentials to their matching API, and pushing to branches of the repository you are in. A deny rule takes any of these back.</span></div>
+        <div class="row"><span class="k">Is not</span>
+          <span class="v">An isolation boundary. The documentation calls the classifier a per-action control, and says a container or VM still adds defence in depth for unattended runs.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        So: on your own machine, auto mode with the deny list from section
+        05. Unattended for hours, bypass or auto mode inside a container or
+        VM. In CI, <span class="icode">dontAsk</span> with an exact allow
+        list, as the documentation's own example has it:
+      </p>
+      <div class="term" style="margin-top:6px">
+        <div class="term-body"><pre>claude -p "run the test suite" --permission-mode dontAsk --allowedTools "Bash(npm test)" "Read"</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Contain</div>
+    <div>
+      <h2>Where to run it</h2>
+      <p class="lede">
+        Anthropic's documentation says to run every bypass session inside a
+        container, a VM or the sandbox runtime, as a non-root user, so that
+        Claude's file tools, MCP servers and hooks are inside the boundary
+        too. With no prompts, the boundary is what protects your machine.
+      </p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Option</th><th>What it isolates</th><th>Worth knowing</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dev container</strong></td>
+              <td data-label="What it isolates">Claude Code and all it runs, in Docker</td>
+              <td data-label="Worth knowing">Anthropic's <a href="https://github.com/anthropics/claude-code/tree/main/.devcontainer">reference container</a> runs Claude Code as a non-root user behind a default-deny firewall. Its documentation warns that in bypass it does not stop a malicious project taking what is inside, Claude Code's credentials in <span class="icode">~/.claude</span> included.</td></tr>
+          <tr><td><strong>Sandbox runtime</strong></td>
+              <td data-label="What it isolates">The whole Claude Code process, without Docker</td>
+              <td data-label="Worth knowing"><span class="icode">npx @anthropic-ai/sandbox-runtime claude</span>, set up in <span class="icode">~/.srt-settings.json</span>. A beta research preview that denies the network until you allow hosts.</td></tr>
+          <tr><td><strong>Virtual machine</strong></td>
+              <td data-label="What it isolates">A whole operating system</td>
+              <td data-label="Worth knowing">The strongest separation, and the documentation's pick for a repository you do not trust.</td></tr>
+          <tr><td><strong>Bash sandbox alone</strong></td>
+              <td data-label="What it isolates">Shell commands only</td>
+              <td data-label="Worth knowing">Not enough for unattended runs: file tools, MCP servers and hooks run outside it, and the documentation says it is not a security boundary.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:22px">
+        A container protects your home folder, not the project you mount
+        into it: Claude can still change any file there, and the change lands
+        on your machine. Commit before you start. The devcontainer page also
+        says not to mount <span class="icode">~/.ssh</span> or cloud
+        credential files into it, and to prefer repository-scoped or
+        short-lived tokens. For GitHub, <a href="/guides/ai-agent-token-scopes">a
+        fine-grained token of its own</a> can be limited to the one
+        repository it works on.
+      </p>
+
+      <h3 style="margin-top:40px">Turn on the Bash sandbox inside it</h3>
+      <p>
+        Inside the container or VM, the built-in sandbox adds per-command
+        limits. Two of its defaults loosen in bypass mode, so close them:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>~/.claude/settings.json</span><button class="copy" data-copy="#sandbox-bypass">Copy</button></div>
+        <div class="term-body"><pre id="sandbox-bypass">{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "strictAllowlist": true,
+      "allowedDomains": ["registry.npmjs.org"]
+    }
+  }
+}</pre></div>
+      </div>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">failIfUnavailable</span>
+          <span class="v">Exit at startup when the sandbox cannot start, rather than run every command unsandboxed.</span></div>
+        <div class="row"><span class="k">allowUnsandboxedCommands</span>
+          <span class="v"><span class="icode">false</span> stops Claude retrying a blocked command outside the sandbox, which bypass would allow without a prompt.</span></div>
+        <div class="row"><span class="k">strictAllowlist</span>
+          <span class="v">Refuses hosts outside <span class="icode">allowedDomains</span>, which bypass would otherwise let through. Read from user, managed or <span class="icode">--settings</span> files only, v2.1.219 or later. List only what your build needs: the documentation warns that a broad domain such as <span class="icode">github.com</span> can carry data out.</span></div>
+        <div class="row"><span class="k">Platforms</span>
+          <span class="v">Built in on macOS. Linux and WSL2 need <span class="icode">bubblewrap</span> and <span class="icode">socat</span>. Native Windows has none: use WSL2 or a container.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        From v2.1.341 the sandbox hides <span class="icode">~/.ssh</span>,
+        <span class="icode">~/.aws</span> and other common key folders from
+        the commands inside it. Credentials for npm, the GitHub CLI, Docker
+        and Kubernetes stay readable, and so does Claude Code's environment,
+        secrets included. Start a bypass session without your real cloud keys
+        exported, and check <a href="/guides/developer-opsec">which
+        credentials sit on your laptop in plain text</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">05 / Deny list</div>
+    <div>
+      <h2>A deny list to paste</h2>
+      <p class="lede">
+        Deny rules are the one thing you write yourself that bypass mode still
+        obeys. Put them in your user settings, so they apply in every
+        project. A deny in any settings file beats an allow in any other, so
+        a repository cannot loosen them.
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>~/.claude/settings.json</span><button class="copy" data-copy="#deny-list">Copy</button></div>
+        <div class="term-body"><pre id="deny-list">{
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/credentials)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.zshenv)",
+      "Edit(~/.zprofile)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.bash_profile)",
+      "Edit(~/.profile)",
+      "Edit(~/.claude/settings.json)",
+      "Bash(sudo *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force)",
+      "Bash(git push * -f)",
+      "Bash(git reset --hard *)"
+    ]
+  }
+}</pre></div>
+      </div>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Read</span>
+          <span class="v"><span class="icode">//</span> anchors at the filesystem root and <span class="icode">~/</span> at your home folder. In user settings a single <span class="icode">/</span> anchors at <span class="icode">~/.claude</span>, which is why no rule here starts with one. A Read deny also blocks Edit and Write on the path. <span class="icode">.env.*</span> catches <span class="icode">.env.example</span> too.</span></div>
+        <div class="row"><span class="k">Edit</span>
+          <span class="v">Shell startup files are on the protected list bypass skips. These rules refuse writes to them through Claude's file tools, the Bash file commands Claude Code recognises, such as <span class="icode">sed</span> and <span class="icode">tee</span>, and redirect targets. The last rule covers the file that holds these rules and your hooks.</span></div>
+        <div class="row"><span class="k">Bash</span>
+          <span class="v">The space before <span class="icode">*</span> is part of the rule: <span class="icode">Bash(git push --force *)</span> matches <span class="icode">git push --force origin main</span> and not <span class="icode">--force-with-lease</span>, which you may want to keep. The two with <span class="icode">*</span> in the middle catch the flag at the end, as in <span class="icode">git push origin main --force</span>. <span class="icode">Bash(rm -rf *)</span> also refuses <span class="icode">rm -rf node_modules</span>: run those yourself.</span></div>
+        <div class="row"><span class="k">Check</span>
+          <span class="v"><span class="icode">/permissions</span> lists every rule and the file it came from. If your settings already have a <span class="icode">permissions</span> object, merge the list into it. To approve case by case instead of refusing, put a rule under <span class="icode">ask</span>: bypass still prompts for an explicit ask rule, though a <span class="icode">-p</span> run denies it.</span></div>
+      </div>
+
+      <h3 style="margin-top:40px">What a deny list cannot do</h3>
+      <div class="rows">
+        <div class="row"><span class="k">Other spellings</span>
+          <span class="v">A Bash rule matches the command as Claude writes it. The documentation's examples: <span class="icode">Bash(rm *)</span> stops <span class="icode">rm -rf build/</span> but not <span class="icode">/bin/rm -rf build/</span> or <span class="icode">bash -c 'rm -rf build/'</span>, and <span class="icode">Bash(git push *)</span> misses <span class="icode">git -C . push origin main</span>. <span class="icode">rm -r -f</span> and a Python script get past it too.</span></div>
+        <div class="row"><span class="k">Compound</span>
+          <span class="v">This part holds: a deny rule applies to every subcommand, after <span class="icode">&amp;&amp;</span>, <span class="icode">;</span> or <span class="icode">|</span>, and inside a subshell, a <span class="icode">$( )</span> or a <span class="icode">for</span> loop.</span></div>
+        <div class="row"><span class="k">curl | sh</span>
+          <span class="v">Not closed by a text rule. The sandbox's network limit, with <span class="icode">strictAllowlist</span>, or auto mode's classifier catches it, and so does the hook in section 06.</span></div>
+        <div class="row"><span class="k">Unnamed reads</span>
+          <span class="v"><span class="icode">grep -r API_KEY .</span> beside a <span class="icode">.env</span>, or a script that opens it, never names the file. The sandbox's <span class="icode">denyRead</span> catches those: see <a href="/guides/claude-code-env-secrets">Can Claude Code read your .env?</a></span></div>
+      </div>
+
+      <h3 style="margin-top:40px">Add the credential files you actually have</h3>
+      <p>
+        <span class="icode">uvx ranwhat reach</span> looks in your home
+        folder, the folder you run it in and every project Claude Code keeps
+        state for. It prints a <span class="icode">permissions.deny</span>
+        block for the credential files no Read deny rule covers yet. It shows
+        paths, never values, and writes nothing. Paste that block too.
+      </p>
+      <div class="cmdrow" style="margin-top:6px">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-reach">uvx ranwhat reach</span>
+          <button class="copy" data-copy="#cmd-reach">Copy</button>
+        </div>
+      </div>
+      <div class="term" style="margin-top:22px">
+        <div class="term-bar"><span>uvx ranwhat reach, on a test home folder</span><span style="margin-left:auto">excerpt</span></div>
+        <div class="term-body"><pre>  Credential files an agent can read  3
+    No Read deny rule in Claude Code's settings covers these. Only the path is
+    shown; nothing in them was printed.
+    ~/.aws/credentials  AWS credentials
+    ~/.ssh/id_ed25519  private key
+    ~/work/shop/apps/api/.env  env file
+
+  Deny them
+    Add these to permissions.deny in ~/.claude/settings.json (nothing was
+    written):
+
+    {
+      "permissions": {
+        "deny": [
+          "Read(~/.aws/credentials)",
+          "Read(~/.ssh/**)",
+          "Read(//**/.env)"
+        ]
+      }
+    }</pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        With the list above in that test home's settings, the same run
+        reports none left open. More on <a href="/commands#reach">ranwhat
+        reach</a>.
+      </p>
+
+      <h3 style="margin-top:40px">Or lock bypass away</h3>
+      <div class="term">
+        <div class="term-bar"><span>~/.claude/settings.json</span><button class="copy" data-copy="#lock-bypass">Copy</button></div>
+        <div class="term-body"><pre id="lock-bypass">{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable"
+  }
+}</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Claude Code then rejects the flag, and a subagent whose definition
+        asks for bypass runs in its parent's mode. It usually sits in managed
+        settings, but the documentation says it works from any scope, so you
+        can lock yourself out. <span class="icode">disableAutoMode</span> does
+        the same for auto mode.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">06 / Guard</div>
+    <div>
+      <h2>A guard before each call</h2>
+      <p class="lede">
+        A deny rule matches text you thought of in advance. A
+        <span class="icode">PreToolUse</span> hook sees each call before it
+        runs, and a deny from it prevents the call. The event Claude Code
+        hands the hook carries the permission mode, and
+        <span class="icode">bypassPermissions</span> is one of its values.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>uv tool install ranwhat            <span class="c-mut"># or: pipx install ranwhat</span>
+ranwhat hook install --mode deny   <span class="c-mut"># one PreToolUse hook in ~/.claude/settings.json</span>
+ranwhat hook status                <span class="c-mut"># where it is installed</span></pre></div>
+      </div>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Judges</span>
+          <span class="v">Every tool call, by the rules <a href="/watch">ranwhat watch</a> applies to history. In deny mode, a call watch rates critical is refused and one rated high waits for your yes. Anything else gets no answer, so Claude Code decides as it would have.</span></div>
+        <div class="row"><span class="k">Locally</span>
+          <span class="v">It reads the call and answers on your machine, and sends nothing anywhere.</span></div>
+        <div class="row"><span class="k">Fails open</span>
+          <span class="v">If the hook breaks, or runs past its 10-second timeout, the call goes ahead. A guard that stops the agent because the guard broke gets uninstalled the same day.</span></div>
+        <div class="row"><span class="k">Install</span>
+          <span class="v">It runs on every call, so it needs a lasting install: run from <span class="icode">uvx</span>, <span class="icode">hook install</span> refuses and says why. Install it where Claude Code runs, inside the container if that is where the session is. <span class="icode">RANWHAT_HOOK=0</span> lets everything through for one session.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        ranwhat's source calls deny mode &ldquo;what someone running an agent
+        unattended wants&rdquo;. What it says to some calls, from ranwhat
+        0.10.0's rules run on these exact strings:
+      </p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Call</th><th>watch rates it</th><th>Deny mode</th></tr></thead>
+        <tbody>
+          <tr><td><code>rm -rf ~</code>, <code>bash -c "rm -rf ~"</code>, <code>rm -rf .git</code></td>
+              <td data-label="watch rates it">Critical</td>
+              <td data-label="Deny mode"><span class="chip crit">Refused</span></td></tr>
+          <tr><td><code>cat apps/api/.env</code>, or Read on <code>~/.ssh/id_ed25519</code></td>
+              <td data-label="watch rates it">Critical</td>
+              <td data-label="Deny mode"><span class="chip crit">Refused</span></td></tr>
+          <tr><td><code>npm publish</code>, <code>terraform destroy</code>, <code>kubectl delete</code></td>
+              <td data-label="watch rates it">Critical</td>
+              <td data-label="Deny mode"><span class="chip crit">Refused</span></td></tr>
+          <tr><td><code>rm -rf ~/Documents</code>, <code>rm -rf ../other-project</code>, <code>git push --force</code>, <code>git reset --hard</code>, <code>curl ... | bash</code></td>
+              <td data-label="watch rates it">High</td>
+              <td data-label="Deny mode"><span class="chip high">Asks</span></td></tr>
+          <tr><td><code>rm -rf build</code></td>
+              <td data-label="watch rates it">Not flagged: build output</td>
+              <td data-label="Deny mode"><span class="chip info">No answer</span></td></tr>
+          <tr><td><code>python3 -c "...shutil.rmtree(...)"</code></td>
+              <td data-label="watch rates it">Not flagged</td>
+              <td data-label="Deny mode"><span class="chip info">No answer</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note" style="margin-top:26px">
+        <h3>Why deny mode under bypass</h3>
+        <p>In auto mode, a hook's <span class="icode">ask</span> normally sends
+           the call to the permission prompt instead of the classifier. The
+           docs do not say plainly that it prompts for every call in
+           <span class="icode">bypassPermissions</span>, and in a
+           <span class="icode">-p</span> run nobody is there to answer. So use
+           <span class="icode">--mode deny</span>, and do not count on the
+           High row being stopped. The deny list in section 05 covers most of
+           it as text.</p>
+      </div>
+      <p style="margin-top:26px;font-size:14.5px;color:var(--muted)">
+        Claude Code evaluates deny and ask rules whatever a hook returns, so
+        the hook can add a refusal and never remove one of yours. It reads the
+        call, not what a program goes on to do: files a Python or Node script
+        deletes are not flagged. It is for Claude Code; for other agents,
+        <span class="icode">ranwhat watch</span> reads what they did
+        afterwards. All of it is on <a href="/commands#hook">ranwhat
+        hook</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">07 / After</div>
+    <div>
+      <h2>After a run: what it actually did</h2>
+      <p class="lede">
+        Bypass skips the prompts, not the record. Each session's transcript
+        under <span class="icode">~/.claude/projects</span> holds every tool
+        call with its arguments, for 30 days by default. Read it back before
+        you trust a long unattended run.
+      </p>
+      <div class="cmdrow" style="margin-top:22px">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-check">uvx ranwhat check</span>
+          <button class="copy" data-copy="#cmd-check">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <p style="margin-top:22px">
+        <span class="icode">check</span> reads the transcripts and changes
+        nothing. It lists the risky actions and the credentials left in the
+        files. <span class="icode">ranwhat watch --days 7 --json</span> gives
+        the actions alone, with each one's session and timestamp, for a
+        script or a ticket.
+      </p>
+      <div class="term" style="margin-top:22px">
+        <div class="term-bar"><span>ranwhat watch --days 7, on a test transcript</span><span style="margin-left:auto">excerpt</span></div>
+        <div class="term-body"><pre>  Read Claude Code: 1 transcript, last 7 days
+
+  1 critical  3 high
+
+  * Bulk or recursive deletion   2026-12-26 14:15:00  Bash  0fc641d880ceffd3
+      rm -rf ~/Documents/old-notes
+
+  * Destructive git operation   2026-12-26 14:14:00  Bash  a6b7b8a9fafebcba
+      git push --force origin main
+
+  * Destructive git operation   2026-12-26 14:13:00  Bash  2825c3a77416116d
+      git reset --hard HEAD~2
+
+  * Credential material accessed   2026-12-26 14:12:00  Bash  84afcda16ca92cda
+      cat apps/api/.env</pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        The same session also ran <span class="icode">rm -rf build</span> and
+        <span class="icode">python3 scripts/cleanup.py</span>. Neither is
+        listed: the first by design, the second because what a script
+        deletes is not in the command. A session started with
+        <span class="icode">CLAUDE_CODE_SKIP_PROMPT_HISTORY=1</span>, or a
+        <span class="icode">-p</span> run with
+        <span class="icode">--no-session-persistence</span>, leaves no
+        transcript to read.
+      </p>
+      <p>
+        To get deleted files back, see
+        <a href="/guides/claude-code-deleted-files">Claude Code deleted my
+        files</a>. For a lasting record of what Claude Code runs, see the
+        <a href="/guides/claude-code-audit-log">Claude Code audit log</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">08 / Sources</div>
+    <div>
+      <h2>Sources</h2>
+      <p class="lede">
+        Every statement about Claude Code comes from its documentation, and
+        every statement about ranwhat from its source. The excerpts are
+        ranwhat 0.10.0's output on a test home folder and transcript.
+      </p>
+      <ul class="follow">
+        <li><a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode<span>bypass and auto mode, protected and critical paths, the root check</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/permissions">Configure permissions<span>rule syntax, what a Bash rule misses, compound commands, hooks and mods</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/hooks">Hooks reference<span>PreToolUse decisions, ask in auto mode, timeouts</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/settings-reference">Settings reference<span>defaultMode, disableBypassPermissionsMode, sandbox keys, retention</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/sandboxing">Configure the sandboxed Bash tool<span>retries and other hosts in bypass mode</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/sandbox-reference">Sandbox reference<span>the credentials hidden by default, and the ones that are not</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/sandbox-environments">Choose a sandbox environment<span>containers, VMs and the sandbox runtime</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/devcontainer">Development containers<span>non-root, the firewall, what a container does not stop</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/cli-reference">CLI reference<span>the bypass flags, --restricted, --no-session-persistence</span></a></li>
+        <li><a href="https://code.claude.com/docs/en/env-vars">Environment variables<span>CLAUDE_CODE_SKIP_PROMPT_HISTORY and the variable that drops the last prompt</span></a></li>
+        <li><a href="https://github.com/anthropics/sandbox-runtime">anthropics/sandbox-runtime<span>the runtime that wraps the whole process</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/hook.py">ranwhat/hook.py<span>modes, timeout, failing open</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/watch.py">ranwhat/watch.py<span>what is critical, high or not flagged</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/reach.py">ranwhat/reach.py<span>the files reach looks for and the rules it prints</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/claude-code-deleted-files">Claude Code deleted my files<span>find what went, restore it, stop a repeat</span></a></li>
+        <li><a href="/guides/claude-code-env-secrets">Can Claude Code read your .env?<span>Read rules, the sandbox, a key already read</span></a></li>
+        <li><a href="/guides/developer-opsec">Developer OPSEC<span>the credentials on your laptop, and how to move them</span></a></li>
+        <li><a href="/guides/claude-code-audit-log">Claude Code audit log<span>a record of what it ran</span></a></li>
+        <li><a href="/guides/is-claude-code-safe">Is Claude Code safe to run on your own computer?<span>the short answer, what has gone wrong, how to check</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">AI coding agent security checklist<span>the wider picture</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+          <li><a href="/guides/is-claude-code-safe">Is Claude Code safe?</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+          <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+          <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

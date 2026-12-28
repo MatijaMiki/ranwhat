@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor deleted my files: find what went, restore it | ranwhat</title>
+<meta name="description" content="Find what Cursor's agent deleted and when from its chat database, what checkpoints and Local History can restore, and the settings that stop a repeat.">
+<link rel="canonical" href="https://ranwhat.com/guides/cursor-deleted-files">
+<meta name="ai-summary" content="Find what Cursor's agent deleted and when from its chat database, what checkpoints and Local History can restore, and the settings that stop a repeat.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/cursor-deleted-files.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="og:url" content="https://ranwhat.com/guides/cursor-deleted-files">
+<meta property="og:title" content="Cursor deleted my files: find what went, restore it | ranwhat">
+<meta property="og:description" content="Find what Cursor's agent deleted and when from its chat database, what checkpoints and Local History can restore, and the settings that stop a repeat.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Cursor deleted my files: find what went, restore it | ranwhat">
+<meta name="twitter:description" content="Find what Cursor's agent deleted and when from its chat database, what checkpoints and Local History can restore, and the settings that stop a repeat.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/cursor-deleted-files#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Cursor deleted my files. What now?","description":"Find what Cursor's agent deleted and when from its chat database, what checkpoints and Local History can restore, and the settings that stop a repeat.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/cursor-deleted-files","about":[{"@type":"Thing","name":"Cursor"},{"@type":"Thing","name":"Data recovery"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Cursor deleted files","item":"https://ranwhat.com/guides/cursor-deleted-files"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+    <li><a href="/guides/is-claude-code-safe">Is it safe?</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-deleted-files" aria-current="page">Cursor deleted files</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+    <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+    <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Cursor deleted files</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of the <a href="/guides/ai-coding-agent-security">AI coding agent security checklist</a></p>
+    <h1>Cursor deleted my files. What now?</h1>
+    <p class="lede">
+      Cursor's chat database recorded every command its agent ran, and often
+      the full text of the files it edited. Checkpoints undo the agent's own
+      edits, not what it deleted from the terminal. Copy the database first,
+      then find out exactly what went before you restore anything. Cursor's
+      desktop app has been called <a href="/guides/cursor-grok-build">Grok
+      Build</a> since 30 November 2026. On the Mac checked, its data folders
+      kept the Cursor name, so the paths below still apply.
+    </p>
+    <div class="cmdrow" style="margin-top:26px">
+      <div class="cmd">
+        <span class="dollar">$</span>
+        <span id="cmd-hero">uvx ranwhat watch --source cursor --days 7</span>
+        <button class="copy" data-copy="#cmd-hero">Copy</button>
+      </div>
+    </div>
+    <p class="mono" style="margin:22px 0 0;font-size:12px;color:var(--faint)">
+      Checked against the Cursor and Grok Build documentation, Cursor staff answers on its forum, the VS Code, Microsoft, SQLite and Git documentation, the reports and ranwhat's Cursor reader, all under Sources. Published <time datetime="2026-12-28">28 December 2026</time>.
+    </p>
+  </div>
+</section>
+
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Find</div>
+    <div>
+      <h2>Find out what was deleted, and when.</h2>
+      <p class="lede">
+        Cursor's editor keeps every agent chat in one SQLite database,
+        <span class="icode">globalStorage/state.vscdb</span> in its user
+        folder. Each tool call is stored with its arguments and its result:
+        every terminal command the agent ran, every file it removed with its
+        own delete tool, and for the files it edited, often their full
+        text.
+      </p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Where</th><th>Database</th></tr></thead>
+        <tbody>
+          <tr><td><strong>macOS</strong></td>
+              <td data-label="Database"><code>~/Library/<wbr>Application Support/<wbr>Cursor/User/<wbr>globalStorage/<wbr>state.vscdb</code></td></tr>
+          <tr><td><strong>Windows</strong></td>
+              <td data-label="Database"><code>%APPDATA%\Cursor\<wbr>User\globalStorage\<wbr>state.vscdb</code></td></tr>
+          <tr><td><strong>Linux</strong></td>
+              <td data-label="Database"><code>~/.config/Cursor/<wbr>User/globalStorage/<wbr>state.vscdb</code>, or under <code>$XDG_CONFIG_HOME</code> when that is set</td></tr>
+          <tr><td><strong>Cursor CLI</strong></td>
+              <td data-label="Database"><code>~/.cursor/chats/<wbr>&lt;hash&gt;/<wbr>&lt;chat-id&gt;/<wbr>store.db</code>, one database per chat</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        These are the places ranwhat's Cursor reader looks. Cursor publishes
+        no storage format, so the reader was checked against Cursor 3.6 to
+        3.21, and the CLI up to cursor-agent 2026.10.01. Grok Build 3.32.24
+        writes the same kinds of row to the same file.
+        <a href="/guides/cursor-chat-history">Where Cursor keeps your chat
+        history</a> covers the files beside the database.
+      </p>
+      <div class="note" style="margin-top:26px">
+        <h3>Copy it before anything else</h3>
+        <p>Quit Cursor completely, then copy <span class="icode">state.vscdb</span>
+           and, if one is left beside it, <span class="icode">state.vscdb-wal</span>.
+           SQLite's documentation says a copy taken in the middle of a write
+           can be corrupt, and that the <span class="icode">-wal</span> file
+           belongs with the database. Run everything below on the copy. If the
+           deletion hit the drive your user folder is on and you plan to run
+           recovery software, copy to another drive instead: any new write
+           there can land on the deleted files.</p>
+      </div>
+      <div class="term" style="margin-top:22px">
+        <div class="term-body"><pre><span class="c-mut"># macOS. On Linux the folder is ~/.config/Cursor/User/globalStorage</span>
+mkdir -p ~/cursor-backup &amp;&amp; chmod 700 ~/cursor-backup
+cd ~/Library/"Application Support"/Cursor/User/globalStorage
+cp -p state.vscdb ~/cursor-backup/
+[ -f state.vscdb-wal ] &amp;&amp; cp -p state.vscdb-wal ~/cursor-backup/
+
+<span class="c-mut"># Windows, in Command Prompt</span>
+mkdir "%USERPROFILE%\cursor-backup"
+copy "%APPDATA%\Cursor\User\globalStorage\state.vscdb" "%USERPROFILE%\cursor-backup\"
+if exist "%APPDATA%\Cursor\User\globalStorage\state.vscdb-wal" copy "%APPDATA%\Cursor\User\globalStorage\state.vscdb-wal" "%USERPROFILE%\cursor-backup\"</pre></div>
+      </div>
+      <p style="margin-top:26px">
+        ranwhat reads that database and lists the risky commands the agent
+        ran, deletions and destructive git among them, newest first, with the
+        time and the chat each came from. It opens the database read-only and
+        changes nothing. Point it at the copy:
+      </p>
+      <div class="cmd" style="max-width:640px">
+        <span class="dollar">$</span>
+        <span id="cmd-copy">uvx ranwhat watch --source cursor --path cursor=~/cursor-backup/state.vscdb --days 7</span>
+        <button class="copy" data-copy="#cmd-copy">Copy</button>
+      </div>
+      <div class="term" style="margin-top:22px">
+        <div class="term-bar"><span>uvx ranwhat watch --source cursor --days 7, on synthetic data</span><span style="margin-left:auto">excerpt</span></div>
+        <div class="term-body"><pre>  Read Cursor: 1 database, last 7 days
+
+  2 high
+
+  <span class="c-warn">*</span> <span class="c-b">Bulk or recursive deletion</span>
+      <span class="c-mut">2026-12-27 15:02:35  Cursor  run_terminal_command_v2  05e2f4c53230b07c</span>
+      rm -rf ~/Documents/shop-backup
+      <span class="c-mut">-&gt; Recursive deletion. Recoverable only if something else was backing it
+         up.</span>
+
+  <span class="c-warn">*</span> <span class="c-b">Destructive git operation</span>
+      <span class="c-mut">2026-12-27 15:02:19  Cursor  run_terminal_command_v2  eb14bf26badee12e</span>
+      git reset --hard HEAD~1</pre></div>
+      </div>
+      <p style="margin-top:22px">
+        Without <span class="icode">--path</span> it reads the live database,
+        read-only as well. For the deletions alone, with the chat each came
+        from, filter the JSON:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>uvx ranwhat watch --source cursor --days 30 --json | jq '.[]
+  | select(any(.hits[]; .rule == "fs.destructive" or .rule == "git.destructive"))
+  | {timestamp, project, session, evidence: [.hits[].evidence]}'</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">session</span> is the chat's id and
+        <span class="icode">project</span> the folder Cursor recorded for it.
+        The text report prints local time; <span class="icode">--json</span>
+        prints UTC. A command the agent ran stays in the database after you
+        restore a checkpoint or edit an earlier message, and ranwhat still
+        reads it.
+      </p>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Reported</span>
+          <span class="v">From the agent's terminal: <span class="icode">rm</span> told to recurse and to force, as in <span class="icode">-rf</span>, <span class="icode">-fr</span> or <span class="icode">-r -f</span>. Also <span class="icode">find … -delete</span>, <span class="icode">git rm -r</span>, <span class="icode">shred</span> and <span class="icode">truncate -s 0</span>, and destructive git: <span class="icode">reset --hard</span>, <span class="icode">clean -f</span>, <span class="icode">push --force</span>, <span class="icode">branch -D</span>.</span></div>
+        <div class="row"><span class="k">Severity</span>
+          <span class="v">Follows the target. <span class="icode">rm -rf node_modules dist</span> is not reported, <span class="icode">rm -rf src/legacy</span> and <span class="icode">rm -rf ~/Documents/x</span> are high, <span class="icode">rm -rf ~</span> is critical.</span></div>
+        <div class="row"><span class="k">Not reported</span>
+          <span class="v"><strong>Cursor's own delete tool</strong>, <span class="icode">delete_file</span> in the database. Windows' <span class="icode">rmdir /s /q</span>, <span class="icode">rd /s /q</span>, <span class="icode">del /s</span> and <span class="icode">Remove-Item -Recurse -Force</span>. <span class="icode">rm -r</span> without <span class="icode">-f</span>, and files a Python or Node script deletes.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        That last row matters on Windows: the drive wipes reported on Cursor's
+        forum and linked under Sources were <span class="icode">rmdir /s /q</span>
+        commands. To list every delete the agent recorded, whatever ranwhat
+        makes of it, open the copy with <span class="icode">sqlite3</span>,
+        SQLite's command-line shell, read-only, and paste this at its prompt:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>sqlite3 -readonly ~/cursor-backup/state.vscdb</span><button class="copy" data-copy="#sql-deletes">Copy</button></div>
+        <div class="term-body"><pre id="sql-deletes">SELECT at, tool, coalesce(json_extract(p, '$.command'), json_extract(p, '$.targetFile')) AS what
+FROM (
+  SELECT json_extract(v, '$.createdAt') AS at,
+         json_extract(v, '$.toolFormerData.name') AS tool,
+         CASE WHEN json_valid(json_extract(v, '$.toolFormerData.params'))
+              THEN json_extract(v, '$.toolFormerData.params') END AS p
+  FROM (SELECT CASE WHEN json_valid(CAST(value AS TEXT))
+                    THEN CAST(value AS TEXT) END AS v
+        FROM cursorDiskKV WHERE key LIKE 'bubbleId:%'))
+WHERE tool = 'delete_file'
+   OR (tool LIKE 'run_terminal%' AND (what LIKE '%rm %' OR what LIKE '%rmdir%'
+       OR what LIKE '%rd /s%' OR what LIKE '%del /%' OR what LIKE '%Remove-Item%'
+       OR what LIKE '%git clean%' OR what LIKE '%git reset%'))
+ORDER BY at;</pre></div>
+      </div>
+      <div class="term" style="margin-top:14px">
+        <div class="term-bar"><span>on the synthetic data above</span><span style="margin-left:auto">excerpt</span></div>
+        <div class="term-body"><pre>2026-12-27T14:02:14.902Z|delete_file|/Users/you/work/shop/src/pricing.py
+2026-12-27T14:02:27.000Z|run_terminal_command_v2|rmdir /s /q D:\work\old
+2026-12-27T14:02:31.000Z|run_terminal_command_v2|Remove-Item -Recurse -Force C:\Users\you\shop\data</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Times are UTC, as Cursor stored them. The list also holds commands you
+        declined at the prompt, so match each one against the time the files
+        went. Add a word for anything else you suspect, such as
+        <span class="icode">'%rmtree%'</span> for a Python script.
+      </p>
+
+      <h3 style="margin-top:34px">Read a file back from the database</h3>
+      <p>
+        When the agent changes a file with its edit tool, Cursor stores the
+        whole file, as it was before the edit and as it was after, in rows of
+        their own keyed <span class="icode">composer.content.&lt;sha256&gt;</span>.
+        Deleting the file on disk does not touch them. So if the agent edited
+        a file and then deleted it, or deleted a folder holding files it had
+        edited, the version it last wrote is often still in your copy.
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>sqlite3 -readonly ~/cursor-backup/state.vscdb</span><button class="copy" data-copy="#sql-content">Copy</button></div>
+        <div class="term-body"><pre id="sql-content"><span class="c-mut">-- the stored versions that contain a line you remember</span>
+SELECT key, length(value) AS bytes FROM cursorDiskKV
+WHERE key LIKE 'composer.content.%'
+  AND CAST(value AS TEXT) LIKE '%a line you remember%';
+
+<span class="c-mut">-- write one out, into the folder you started sqlite3 in</span>
+SELECT writefile('recovered.txt', value) FROM cursorDiskKV
+WHERE key = 'composer.content.&lt;the key from above&gt;';</pre></div>
+      </div>
+      <p style="margin-top:22px">
+        If several versions match, list the agent's edits to that file in
+        order, each with the version before it and the version after, and
+        take the last one:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>sqlite3 -readonly ~/cursor-backup/state.vscdb</span><button class="copy" data-copy="#sql-edits">Copy</button></div>
+        <div class="term-body"><pre id="sql-edits">SELECT at, json_extract(r, '$.beforeContentId') AS before,
+           json_extract(r, '$.afterContentId') AS after
+FROM (
+  SELECT json_extract(v, '$.createdAt') AS at,
+         CASE WHEN json_valid(json_extract(v, '$.toolFormerData.result'))
+              THEN json_extract(v, '$.toolFormerData.result') END AS r
+  FROM (SELECT CASE WHEN json_valid(CAST(value AS TEXT))
+                    THEN CAST(value AS TEXT) END AS v
+        FROM cursorDiskKV
+        WHERE key LIKE 'bubbleId:%' AND CAST(value AS TEXT) LIKE '%pricing.py%'))
+WHERE after IS NOT NULL
+ORDER BY at;</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Put your file's name in place of <span class="icode">pricing.py</span>.
+        <span class="icode">-readonly</span> stops the shell writing to the
+        database, and <span class="icode">writefile()</span> comes with the
+        shell. Only files the agent edited are stored whole like this. A file
+        it only read is inside that read's result in the chat rows, as
+        escaped JSON: change <span class="icode">'composer.content.%'</span>
+        to <span class="icode">'%'</span> in the first query to search those
+        rows too, with a line that holds no quotes or backslashes. The queries were
+        checked on a synthetic database built field for field from a real
+        Cursor 3.6 dump, the way ranwhat's tests build one.
+      </p>
+      <div class="note" style="margin-top:26px">
+        <h3>Never share the database</h3>
+        <p>The same file holds Cursor's login, under
+           <span class="icode">cursorAuth</span> keys in its
+           <span class="icode">ItemTable</span>, and whatever other extensions
+           keep there. The chats hold whatever the agent read,
+           <span class="icode">.env</span> files included. Do not attach the
+           database, or your copy, to a bug report, and delete the copy when
+           you are done. ranwhat never reads <span class="icode">ItemTable</span>
+           beyond Cursor's list of chats.
+           <span class="icode">uvx ranwhat clean --source cursor</span> lists
+           the credentials the chats hold, so you know what to rotate. It
+           cannot mask them: Cursor keeps them in a database, so clean only
+           reads it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Checkpoints</div>
+    <div>
+      <h2>What checkpoints and Local History can restore.</h2>
+      <p class="lede">
+        Hover over the message before the damage and click
+        <strong>Restore Checkpoint</strong>. Cursor's documentation says the
+        agent takes checkpoints automatically before significant changes,
+        keeps them locally and apart from git, and that a restore reverts
+        files, not the conversation. What they cover is narrower than that
+        sounds.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Restores</span>
+          <span class="v">Files the agent changed with its own edit tools, back to how they were at that point.</span></div>
+        <div class="row"><span class="k">Not the terminal</span>
+          <span class="v"><strong>Anything a terminal command changed stays as it is.</strong> In August 2026 Cursor staff said files deleted from the terminal, <span class="icode">rd /s /q</span> and <span class="icode">Remove-Item -Recurse -Force</span> among them, are covered by neither checkpoints nor Local History.</span></div>
+        <div class="row"><span class="k">Not subagents</span>
+          <span class="v">Changes a subagent made, and your own edits, stay as well. Notebooks (<span class="icode">.ipynb</span>) are not restored.</span></div>
+        <div class="row"><span class="k">Not cloud</span>
+          <span class="v">Cloud and background agent chats have no Restore Checkpoint button, by design: their changes happen on a remote machine, not in your folder.</span></div>
+        <div class="row"><span class="k">Not git</span>
+          <span class="v">The documentation says to use checkpoints only for undoing the agent's changes, and git for version control.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        A restore puts every file it covers back to that point, so copy
+        anything you want to keep from the current versions first. Neither
+        the documentation nor the staff replies say whether a restore brings
+        back a file the agent removed with its own delete tool. If the first
+        query above lists one, the checkpoint before that call is worth a
+        try.
+      </p>
+
+      <h3 style="margin-top:34px">Local History</h3>
+      <p>
+        Cursor is based on VS Code, its staff say, and keeps VS Code's Local
+        History. VS Code adds an entry each time an editor saves a file, and
+        each entry holds the file's full contents. For a file that is gone,
+        open the Command Palette, run
+        <strong>Local History: Find Entry to Restore</strong> and pick the
+        file. For one that is still there, open the <strong>Timeline</strong>
+        at the bottom of the Explorer and use <strong>Restore Contents</strong>
+        on an entry from before the damage.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Covers</span>
+          <span class="v">Files opened or edited in Cursor, staff say. A file nobody opened in the editor is not there.</span></div>
+        <div class="row"><span class="k">Size</span>
+          <span class="v">By default VS Code skips files over 256 KB and keeps 50 entries a file: <span class="icode">workbench.localHistory.maxFileSize</span> and <span class="icode">maxFileEntries</span>. Raising them helps from then on.</span></div>
+        <div class="row"><span class="k">Deletes</span>
+          <span class="v">It holds saved versions, not deletions. A file the terminal removed comes back this way only if Cursor had saved a version of it earlier.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Restore</div>
+    <div>
+      <h2>Restore from what you have.</h2>
+      <p class="lede">
+        What works depends on whether git ever saw the file. The times from
+        step 1 tell you which state you want back.
+      </p>
+
+      <h3>Tracked files</h3>
+      <div class="term">
+        <div class="term-body"><pre>git status                                  <span class="c-mut">which tracked files are gone</span>
+git restore src/app.py                      <span class="c-mut">from the index</span>
+git restore --source=HEAD~1 docs/guide.md   <span class="c-mut">from a commit</span>
+git reflog                                  <span class="c-mut">after reset --hard: where HEAD was</span>
+git branch rescue HEAD@{1}                  <span class="c-mut">keep that state on a branch, then look</span></pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">git restore .</span> brings back everything under
+        the current directory, and also throws away unstaged edits there, so
+        read <span class="icode">git status</span> first.
+        <a href="/guides/claude-code-deleted-files">Claude Code deleted my
+        files</a> goes further: reflog expiry, staged work after a reset, and
+        what is left once <span class="icode">.git</span> itself is gone. The
+        git steps are the same whichever agent ran the command.
+      </p>
+
+      <h3 style="margin-top:34px">Untracked files</h3>
+      <p>
+        git cannot restore a file it never saw. The copies are a backup, a
+        filesystem snapshot or a synced folder's version history: Time Machine
+        on a Mac, and File History, Previous Versions or OneDrive's recycle
+        bin on Windows, the places Cursor staff point people to. On a Mac,
+        staff say, files deleted this way usually skip the Trash too. Pick the
+        newest copy taken before the time step 1 gave you.
+      </p>
+
+      <h3 style="margin-top:34px">A whole drive on Windows</h3>
+      <div class="rows">
+        <div class="row"><span class="k">Recycle Bin</span>
+          <span class="v">Look, but expect little: Cursor staff say deletes from the terminal skip it.</span></div>
+        <div class="row"><span class="k">Stop writing</span>
+          <span class="v">Stop using that drive and install nothing on it. Microsoft's advice is the same: any new file can overwrite the space a deleted one held.</span></div>
+        <div class="row"><span class="k">Recover</span>
+          <span class="v">Windows File Recovery, Microsoft's command-line app from the Microsoft Store, recovers files that cannot be restored from the Recycle Bin, onto a different drive, as in <span class="icode">winfr C: E: /regular /n \Users\&lt;username&gt;\Documents\</span>. Cursor staff also name Recuva, PhotoRec and TestDisk.</span></div>
+        <div class="row"><span class="k">SSD</span>
+          <span class="v">Expect less. Microsoft warns that the free space may already be overwritten, especially on an SSD, and Cursor staff say TRIM usually zeroes the freed blocks, so recovery tools often return empty files.</span></div>
+        <div class="row"><span class="k">No boot</span>
+          <span class="v">Hold off reinstalling Windows, which overwrites what is left. Cursor staff suggest Startup Repair from a Windows USB first, then <span class="icode">dir C:\Users</span> from that menu's Command Prompt to see whether your files are still there.</span></div>
+      </div>
+
+      <h3 style="margin-top:34px">Deleted in the cloud</h3>
+      <p>
+        A delete through a cloud provider's API leaves nothing on your machine
+        to restore. In April 2026 a Cursor agent working in PocketOS's staging
+        environment found a Railway API token in an unrelated file and used
+        it, in a single <span class="icode">curl</span> call, to delete the
+        production volume. The founder said it took nine seconds and took the
+        volume-level backups with it; The Register reported that the data was
+        recovered. Railway's API now soft-deletes volumes for 48 hours, as its
+        dashboard already did.
+      </p>
+      <p>
+        So the first question after a cloud delete is the provider's own undo
+        window, which runs from the moment of the call.
+        <span class="icode">ranwhat watch</span> flags cloud deletes such as
+        <span class="icode">aws ec2 delete-volume</span>,
+        <span class="icode">kubectl delete</span>,
+        <span class="icode">terraform destroy</span> and
+        <span class="icode">DROP TABLE</span>. A raw API call through
+        <span class="icode">curl</span> is not one of them: add the provider's
+        own delete call, such as Railway's <span class="icode">volumeDelete</span>,
+        to the words in the first query above. To narrow what the next token
+        can reach, <a href="/guides/ai-agent-token-scopes">scope it</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Prevent</div>
+    <div>
+      <h2>Stop it happening again.</h2>
+      <p class="lede">
+        Make deletes wait for you, put a hook in front of the shell, keep the
+        agent inside the project, and commit before you hand over a long
+        task.
+      </p>
+      <p>
+        Cursor's forum has several reports from Windows of the agent setting
+        out to delete one folder and wiping a drive. In the three linked under
+        Sources, a cleanup such as
+        <span class="icode">cmd /c "rmdir /s /q \"…\""</span> lost its quoting
+        and resolved to the drive root; in two of them it ran without a
+        prompt. One user put the loss at about 80 GB on D:, another had to
+        reinstall Windows. These are the users' own figures. Cursor staff
+        confirmed the quoting problem and said it is being tracked.
+      </p>
+
+      <h3 style="margin-top:34px">Make deletes wait for you</h3>
+      <p>
+        Run Modes are in <strong>Settings &gt; Agents &gt; Approvals &amp; Execution</strong>.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Auto-review</span>
+          <span class="v">The default since Cursor 3.6. Allowlisted commands run, others run in the sandbox where they can, and the rest go to a classifier. The documentation says it is not a security boundary. Cursor staff said in August 2026 that it now blocks recursive and force deletions instead of running them.</span></div>
+        <div class="row"><span class="k">Allowlist</span>
+          <span class="v">Only allowlisted commands run unasked. With an empty allowlist every command waits for you: the documentation's replacement for Ask Every Time, which Cursor 3.5 deprecated.</span></div>
+        <div class="row"><span class="k">Run Everything</span>
+          <span class="v">Every tool call runs, with no prompt and no sandbox.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        Windows has no terminal sandbox, so there, Cursor staff say, your
+        approval is the main line of defence: use Allowlist with an empty
+        list, or with read-only commands only.
+      </p>
+
+      <h3 style="margin-top:34px">Keep the allowlist narrow</h3>
+      <p>
+        Allowlist entries match by prefix, so <span class="icode">git</span>
+        lets <span class="icode">git reset --hard</span> and
+        <span class="icode">git clean -fdx</span> run unasked. List exact
+        read-only commands instead. Leave out <span class="icode">rmdir</span>,
+        <span class="icode">rd</span>, <span class="icode">del</span>,
+        <span class="icode">Remove-Item</span> and <span class="icode">cmd</span>,
+        as Cursor staff advise, and <span class="icode">rm</span>,
+        <span class="icode">powershell</span> and anything else that deletes
+        or runs other commands.
+        A <span class="icode">permissions.json</span> in
+        <span class="icode">~/.cursor/</span> or in the project's
+        <span class="icode">.cursor/</span> replaces the allowlist in Settings:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>.cursor/permissions.json</span><button class="copy" data-copy="#permissions-json">Copy</button></div>
+        <div class="term-body"><pre id="permissions-json">{
+  "terminalAllowlist": ["git status", "git diff", "git log", "npm test"],
+  "autoRun": {
+    "block_instructions": [
+      "Every command that deletes files or folders should go through approval first."
+    ]
+  }
+}</pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">block_instructions</span> only steer the
+        Auto-review classifier, and the documentation calls both lists
+        steering, not enforcement.
+      </p>
+
+      <h3 style="margin-top:34px">Turn on the protections</h3>
+      <p>
+        In Cursor's agent settings, turn on <strong>File-Deletion Protection</strong>
+        and <strong>External-File Protection</strong>. The documentation says
+        the first stops the agent deleting files automatically,
+        <span class="icode">rm</span> commands included, and the second stops
+        it creating, changing or deleting files outside the workspace
+        automatically. Cursor staff have been more careful. In June 2026 they
+        called File-Deletion Protection partial, mainly catching
+        <span class="icode">rm</span>. In July they said shell commands such
+        as <span class="icode">rm -rf</span> bypass it, and that neither
+        protection covers every quoting variant yet. In May they said it does
+        not apply to Cloud Agent sessions. Turn both on, and do not count on
+        them for <span class="icode">rmdir /s /q</span> or
+        <span class="icode">Remove-Item</span>.
+      </p>
+
+      <h3 style="margin-top:34px">A hook that asks before deletes</h3>
+      <p>
+        A prompt on every command wears thin, and Cursor staff agree that
+        people end up approving on reflex. A <span class="icode">beforeShellExecution</span>
+        hook runs only for the commands its matcher catches, and answers
+        allow, deny or ask. Cloud agents run a project's hooks too. Commit
+        this as <span class="icode">.cursor/hooks.json</span>:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>.cursor/hooks.json</span><button class="copy" data-copy="#hooks-json">Copy</button></div>
+        <div class="term-body"><pre id="hooks-json">{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/ask-before-delete.sh",
+        "matcher": "\\brm\\s|\\brmdir\\s|\\brd\\s|\\bdel\\s|[Rr]emove-[Ii]tem|git\\s+(clean|reset)|-delete\\b",
+        "failClosed": true
+      }
+    ]
+  }
+}</pre></div>
+      </div>
+      <p style="margin-top:22px">
+        and this as <span class="icode">.cursor/hooks/ask-before-delete.sh</span>,
+        then run <span class="icode">chmod +x</span> on it:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>.cursor/hooks/ask-before-delete.sh</span><button class="copy" data-copy="#hook-script">Copy</button></div>
+        <div class="term-body"><pre id="hook-script">#!/bin/bash
+<span class="c-mut"># Cursor runs this only for commands the matcher caught.</span>
+cat &gt; /dev/null
+cat &lt;&lt;'JSON'
+{
+  "permission": "ask",
+  "user_message": "This command deletes files. Read the full path before you approve it.",
+  "agent_message": "Deletes need the user's approval. Name the exact path, and never retry a failed delete with a wider one."
+}
+JSON</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">failClosed</span> makes a crash or a timeout block
+        the command instead of letting it through. Change
+        <span class="icode">"ask"</span> to <span class="icode">"deny"</span>
+        to refuse outright. The script is bash, for macOS, Linux and WSL. It
+        is text matching: a delete built inside a variable, a capitalised
+        <span class="icode">RMDIR</span>, or a Python or Node script that
+        deletes files gets past it. Put the same hook in
+        <span class="icode">~/.cursor/hooks.json</span>, with
+        <span class="icode">./hooks/</span> paths, and it covers every project
+        on your machine, but not cloud agents.
+      </p>
+
+      <h3 style="margin-top:34px">Where the agent can reach</h3>
+      <div class="rows">
+        <div class="row"><span class="k">Sandbox</span>
+          <span class="v">On macOS and Linux, a sandboxed terminal command can by default write only inside the workspace and temp directories. <span class="icode">rm -rf ~/Documents</span> fails there; <span class="icode">rm -rf src</span> does not. A command that fails on a sandbox limit can be rerun outside it, once the classifier, or you, approve. Windows has no terminal sandbox.</span></div>
+        <div class="row"><span class="k">Folder</span>
+          <span class="v">Open the project folder itself, with File &gt; Open Folder or <span class="icode">cursor .</span> from inside it, not a drive or your home folder. Cursor staff advise it, so that the agent's scope is the project rather than the whole disk.</span></div>
+        <div class="row"><span class="k">Admin</span>
+          <span class="v">Do not run Cursor as Administrator, and keep the agent's working folder off the system drive, as Cursor staff advise.</span></div>
+        <div class="row"><span class="k">Terminal app</span>
+          <span class="v">Grok Build's terminal UI is a separate program with its own permission rules and sandbox: see <a href="/guides/grok-build-security">Grok Build security</a>.</span></div>
+      </div>
+
+      <h3 style="margin-top:34px">Commit before long runs</h3>
+      <p>
+        Checkpoints are not version control, and the documentation says so. A
+        commit before you hand over a long task, pushed somewhere else, is a
+        restore point that covers terminal deletes, subagents and your own
+        edits alike. Untracked and ignored files are still only as safe as
+        your backups.
+      </p>
+
+      <ul class="follow" style="margin-top:30px">
+        <li><a href="/watch">ranwhat watch<span>what it flags, and what it skips</span></a></li>
+        <li><a href="/clean">ranwhat clean<span>credentials in the chats; read-only for Cursor</span></a></li>
+        <li><a href="/commands#sources">ranwhat sources<span>every agent ranwhat reads, and where it looked</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">AI coding agent security<span>the rest of the checklist</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">Sources</div>
+    <div>
+      <h2>Where each claim comes from.</h2>
+      <ul class="follow">
+        <li><a href="https://docs.grok.com/build/agents-window/agent/overview#checkpoints">Grok Build (Cursor): Agent overview<span>checkpoints: automatic, local, separate from git, files only</span></a></li>
+        <li><a href="https://docs.grok.com/build/agents-window/agent/security/run-modes">Grok Build (Cursor): Run Modes<span>the three modes, the sandbox, the two protections, Ask Every Time deprecated in 3.5</span></a></li>
+        <li><a href="https://docs.grok.com/build/agents-window/reference/permissions">Grok Build (Cursor): permissions.json reference<span>prefix matching, replacing Settings, steering not enforcement</span></a></li>
+        <li><a href="https://docs.grok.com/build/agents-window/hooks">Grok Build (Cursor): Hooks<span>matcher, allow, deny or ask, failClosed, cloud agents</span></a></li>
+        <li><a href="https://forum.cursor.com/t/agent-wiped-d-drive-instead-of-deleting-one-folder/169919">Cursor forum: Agent wiped D: drive instead of deleting one folder<span>user report, 29 August 2026, and a staff reply on opening the project folder</span></a></li>
+        <li><a href="https://forum.cursor.com/t/severe-data-loss-agents-mis-quoted-rmdir-command-recursively-deleted-my-entire-c-drive-had-to-reinstall-windows/163626/5">Cursor forum: mis-quoted rmdir deleted my entire C:\ drive<span>user report, 19 June 2026; staff on File-Deletion Protection and prompt fatigue</span></a></li>
+        <li><a href="https://forum.cursor.com/t/windows-agent-shell-rmdir-s-with-trailing-before-escapes-target-and-wipes-volume-root/166931/9">Cursor forum: rmdir /s with a trailing \ wipes the volume root<span>user report, 29 July 2026; staff on TRIM, Windows and what not to allowlist</span></a></li>
+        <li><a href="https://forum.cursor.com/t/cusor-realize-a-danger-action-but-still-do-make-my-c-drive-important-files-were-deleted/168249/7">Cursor forum, staff reply, 13 August 2026<span>terminal deletes skip the Recycle Bin, checkpoints and Local History; Auto-review and recursive deletes; where to look on Windows</span></a></li>
+        <li><a href="https://forum.cursor.com/t/rollback-doesn-t-restore-previous-chat-state-and-files-remain-in-git-changes/170624/9">Cursor forum, staff reply, 7 September 2026<span>what a checkpoint restore reverts</span></a></li>
+        <li><a href="https://forum.cursor.com/t/restore-checkpoint-not-an-option/158651/5">Cursor forum, staff reply, 22 April 2026<span>no checkpoints in cloud and background agents</span></a></li>
+        <li><a href="https://forum.cursor.com/t/cursor-claude-code-deleted-my-entire-documents-folder-on-macos/167086/5">Cursor forum, staff reply, 30 July 2026<span>shell rm -rf and File-Deletion Protection; Time Machine and the Trash</span></a></li>
+        <li><a href="https://forum.cursor.com/t/serious-data-loss-after-cursor-agent-mis-executed-rmdir-s-q-on-windows-seeking-awareness-and-support/164051/9">Cursor forum, staff reply, 5 July 2026<span>the protections and quoting variants</span></a></li>
+        <li><a href="https://forum.cursor.com/t/bug-three-confirmed-agent-safety-failures-file-deletion-protection-inoperative-slack-stop-signals-ignored-no-beforeshellexecution-hard-boundary/161253/6">Cursor forum, staff reply, 22 May 2026<span>File-Deletion Protection and Cloud Agents</span></a></li>
+        <li><a href="https://forum.cursor.com/t/windows-agent-rmdir-broken-quoting-wiped-d-ticket-t-f90960-grok-4-6-extra-high/172345/5">Cursor forum, staff reply, 19 September 2026<span>no sandbox on Windows; approval as the main defence</span></a></li>
+        <li><a href="https://forum.cursor.com/t/critical-safety-violation-agent-wiped-my-pc-deceived-me-with-fake-success-messages-and-concealed-the-damage/171873/6">Cursor forum, staff reply, 16 September 2026<span>Administrator and the system drive</span></a></li>
+        <li><a href="https://forum.cursor.com/t/critical-bug-left-cursor-agent-running-unattended-and-it-completely-wiped-windows-system-files-no-operating-system-found/171225/6">Cursor forum, staff reply, 10 September 2026<span>Startup Repair before reinstalling</span></a></li>
+        <li><a href="https://forum.cursor.com/t/cursor-still-in-2026-says-one-thing-and-does-another/170593/5">Cursor forum, staff reply, 4 September 2026<span>Local History in Cursor, Find Entry to Restore</span></a></li>
+        <li><a href="https://forum.cursor.com/t/my-huge-python-file-is-corrupted-by-cursor/156616/9">Cursor forum, staff reply, 3 April 2026<span>Cursor is based on VS Code; the 256 KB Local History limit</span></a></li>
+        <li><a href="https://forum.cursor.com/t/cursor-deleted-multiple-files-during-or-after-crashing/169647/13">Cursor forum, staff reply, 3 September 2026<span>Local History covers files opened or edited in Cursor</span></a></li>
+        <li><a href="https://code.visualstudio.com/docs/editing/getting-started/userinterface#_local-file-history">VS Code: Local file history<span>entries on save, Find Entry to Restore, the default limits</span></a></li>
+        <li><a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-file-recovery">Microsoft: Windows File Recovery<span>winfr, stop using the drive, SSDs</span></a></li>
+        <li><a href="https://sqlite.org/howtocorrupt.html#_backup_or_restore_while_a_transaction_is_active">SQLite: How to corrupt a database<span>a copy taken mid-write</span></a></li>
+        <li><a href="https://sqlite.org/wal.html">SQLite: Write-Ahead Logging<span>the -wal file goes with the database</span></a></li>
+        <li><a href="https://sqlite.org/cli.html">SQLite: the command-line shell<span>-readonly and writefile()</span></a></li>
+        <li><a href="https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442">The Register: the PocketOS deletion<span>27 April 2026</span></a></li>
+        <li><a href="https://railway.com/changelog/2026-05-01-undoable-deletes">Railway changelog: undoable deletes<span>48-hour soft delete, 1 May 2026</span></a></li>
+        <li><a href="https://git-scm.com/docs/git-restore">git restore<span>git-scm.com</span></a></li>
+        <li><a href="https://git-scm.com/docs/git-reflog">git reflog<span>git-scm.com</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/sources/cursor.py">ranwhat/sources/cursor.py<span>where Cursor's chats are, the keys, what is never read</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/watch.py">ranwhat/watch.py<span>the deletion and git rules</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build<span>what the rename changed, and where your data is</span></a></li>
+        <li><a href="/guides/cursor-chat-history">Where Cursor keeps your chat history<span>the database, backed up and cleared</span></a></li>
+        <li><a href="/guides/claude-code-deleted-files">Claude Code deleted my files<span>the same steps for Claude Code</span></a></li>
+        <li><a href="/guides/codex-deleted-files">Codex deleted my files<span>the same steps for Codex</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">AI coding agent security<span>the whole checklist</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+          <li><a href="/guides/is-claude-code-safe">Is Claude Code safe?</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+          <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+          <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
