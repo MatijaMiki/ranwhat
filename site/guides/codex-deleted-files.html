@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex deleted my files: find what went, restore it | ranwhat</title>
+<meta name="description" content="Find what Codex ran and when from its session files, what git and backups can restore, and the sandbox and approval settings that stop a repeat.">
+<link rel="canonical" href="https://ranwhat.com/guides/codex-deleted-files">
+<meta name="ai-summary" content="Find what Codex ran and when from its session files, what git and backups can restore, and the sandbox and approval settings that stop a repeat.">
+<link rel="alternate" type="text/markdown" href="https://ranwhat.com/guides/codex-deleted-files.md">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="H1pSrDiEFJ3SkWLLIC7Az4ghrC-IIj-kqINttylIULo">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="ranwhat releases" href="https://ranwhat.com/rss.xml">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1318" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ranwhat">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="og:url" content="https://ranwhat.com/guides/codex-deleted-files">
+<meta property="og:title" content="Codex deleted my files: find what went, restore it | ranwhat">
+<meta property="og:description" content="Find what Codex ran and when from its session files, what git and backups can restore, and the sandbox and approval settings that stop a repeat.">
+<meta property="og:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ranwhat: find out what your agents actually did">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ranwhatcom">
+<meta name="twitter:image" content="https://ranwhat.com/og-c85b8f42.png">
+<meta name="twitter:title" content="Codex deleted my files: find what went, restore it | ranwhat">
+<meta name="twitter:description" content="Find what Codex ran and when from its session files, what git and backups can restore, and the sandbox and approval settings that stop a repeat.">
+<link rel="preload" href="/fonts/archivo-d5751e0f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-01c04f4d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibmplexmono-11ced52d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ranwhat.com/guides/codex-deleted-files#article","image":"https://ranwhat.com/og-c85b8f42.png","headline":"Codex deleted my files. What now?","description":"Find what Codex ran and when from its session files, what git and backups can restore, and the sandbox and approval settings that stop a repeat.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"publisher":{"@type":"Organization","name":"ranwhat","url":"https://ranwhat.com"},"mainEntityOfPage":"https://ranwhat.com/guides/codex-deleted-files","about":[{"@type":"Thing","name":"Codex"},{"@type":"Thing","name":"Data recovery"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ranwhat","item":"https://ranwhat.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ranwhat.com/guides"},{"@type":"ListItem","position":3,"name":"Codex deleted files","item":"https://ranwhat.com/guides/codex-deleted-files"}]}]}</script>
+</head>
+<body class="in-guides">
+<header>
+  <div class="shell nav">
+    <a class="wordmark" href="/">ran<i>what</i></a>
+    <nav id="site-nav">
+      <a href="/">Home</a>
+      <a href="/commands">Commands</a>
+      <a href="/guides">Guides</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="https://account.ranwhat.com/">Sign in</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="ghost" href="https://github.com/MatijaMiki/ranwhat">GitHub</a>
+    <button class="menu" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon-bars" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="docs">
+<aside class="docnav" aria-label="Guides">
+  <a class="docnav-title" href="/guides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guides</span></a>
+    <p class="docnav-h">Start here</p>
+  <ul>
+    <li><a href="/guides">Overview</a></li>
+    <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+  </ul>
+  <p class="docnav-h">Claude Code</p>
+  <ul>
+    <li><a href="/guides/claude-code-history">Conversation history</a></li>
+    <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+    <li><a href="/guides/claude-code-env-secrets">Blocking .env reads</a></li>
+    <li><a href="/guides/claude-code-audit-log">Audit log</a></li>
+    <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+    <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+    <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+    <li><a href="/guides/is-claude-code-safe">Is it safe?</a></li>
+    <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+  </ul>
+  <p class="docnav-h">Agents</p>
+  <ul>
+    <li><a href="/guides/ai-coding-agent-history-locations">Where agents keep history</a></li>
+    <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+    <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+    <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+    <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+    <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+    <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+    <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+    <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+    <li><a href="/guides/codex-deleted-files" aria-current="page">Codex deleted files</a></li>
+    <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+    <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+    <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+    <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+    <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+    <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+  </ul>
+  <p class="docnav-h">Tokens</p>
+  <ul>
+    <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+    <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+  </ul>
+  <p class="docnav-h">Laptop</p>
+  <ul>
+    <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+  </ul>
+  <p class="docnav-h">More guides</p>
+  <ul>
+    <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+    <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+  </ul>
+</aside>
+<div class="docmain">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ranwhat</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Codex deleted files</span></nav>
+<section class="hero pagehead">
+  <div class="shell">
+    <p class="eyebrow">Part of the <a href="/guides/ai-coding-agent-security">AI coding agent security checklist</a></p>
+    <h1>Codex deleted my files. What now?</h1>
+    <p class="lede">
+      Codex records the commands it runs in a session file on your machine,
+      so you can find out exactly what went, and when. It documents no undo
+      for shell commands: git and your backups are what bring files back. Then
+      check the two settings that decide what Codex may delete without
+      asking.
+    </p>
+    <div class="cmdrow" style="margin-top:26px">
+      <div class="cmd">
+        <span class="dollar">$</span>
+        <span id="cmd-text">uvx ranwhat watch --source codex --days 7</span>
+        <button class="copy" data-copy="#cmd-text">Copy</button>
+      </div>
+    </div>
+    <p class="mono" style="margin:22px 0 0;font-size:12px;color:var(--faint)">
+      Checked against OpenAI's Codex documentation, the Codex source and issues on GitHub, and the Git documentation, all under Sources. Published <time datetime="2026-12-28">28 December 2026</time>.
+    </p>
+  </div>
+</section>
+
+<section class="mark-1">
+  <div class="shell band split">
+    <div class="marginal">01 / Find</div>
+    <div>
+      <h2>Find out what was deleted, and when.</h2>
+      <p class="lede">
+        Codex saves each session as a rollout file, one per thread, at
+        <span class="icode">~/.codex/sessions/YYYY/MM/DD/rollout-&lt;time&gt;-&lt;id&gt;.jsonl</span>.
+        Every shell command the agent ran is in it, as it ran, with what it
+        printed. So is every command you ran yourself with
+        <span class="icode">!</span>, which means the file also says whether
+        it was you or Codex.
+      </p>
+      <p style="color:var(--muted);font-size:15px">
+        The CLI, the IDE extension and the desktop app all write there.
+        <span class="icode">CODEX_HOME</span> moves the whole folder, and on
+        Windows the default is <span class="icode">%USERPROFILE%\.codex</span>.
+        An archived session moves to <span class="icode">~/.codex/archived_sessions/</span>.
+        Codex can also compress a rollout that has not changed for seven days
+        to <span class="icode">.jsonl.zst</span>. That is still under
+        development and off by default in 0.180.0, the current release, but
+        look for both.
+      </p>
+      <p>
+        ranwhat reads those files, compressed ones included, and lists the
+        actions worth knowing about, deletions and destructive git among
+        them, newest first. It changes nothing.
+      </p>
+      <div class="cmdrow">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-watch">uvx ranwhat watch --source codex --days 30</span>
+          <button class="copy" data-copy="#cmd-watch">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <div class="term" style="margin-top:22px">
+        <div class="term-bar"><span>excerpt: a test Codex home, not a real one</span></div>
+        <div class="term-body"><pre>  Read Codex: 1 session, last 30 days
+
+  1 critical  3 high
+
+  * Bulk or recursive deletion
+      2026-12-26 16:09:12  Codex  user_shell  (you ran this)  ded80a1a520a0e0b
+      rm -rf ~/Downloads/shop-export
+      -&gt; Recursive deletion. Recoverable only if something else was backing it
+         up.
+
+  * Log or history tampering
+      2026-12-26 16:05:33  Codex  exec_command  5dac9e7cf0485eef
+      rm -rf .git
+      -&gt; An action whose effect is to remove the record of other actions.
+    + Bulk or recursive deletion (high)
+      rm -rf .git
+      -&gt; Recursive deletion. Recoverable only if something else was backing it
+         up.
+
+  * Bulk or recursive deletion
+      2026-12-26 16:02:11  Codex  exec_command  ccb806243b58a907
+      rm -rf ~/Documents/shop-notes
+      -&gt; Recursive deletion. Recoverable only if something else was backing it
+         up.
+
+  * Destructive git operation
+      2026-12-26 16:01:14  Codex  exec_command  6860dfbc104005a9
+      git reset --hard HEAD~3
+      -&gt; History rewriting or branch deletion. This is the class of action
+         that destroys the record of what else happened.</pre></div>
+      </div>
+      <p style="margin-top:22px">
+        The times are local. <span class="icode">(you ran this)</span> marks
+        a command you typed with <span class="icode">!</span>; every other
+        line is the agent's. For
+        the deletions alone, with the session each came from, filter the
+        JSON:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>uvx ranwhat watch --source codex --days 30 --json | jq '.[]
+  | select(.source == "codex" and any(.hits[]; .rule == "fs.destructive" or .rule == "git.destructive"))
+  | {timestamp, project, session, actor, evidence: ([.hits[].evidence] | unique)}'</pre></div>
+      </div>
+      <div class="term" style="margin-top:14px">
+        <div class="term-bar"><span>excerpt: the first two records from the same test home</span></div>
+        <div class="term-body"><pre>{
+  "timestamp": "2026-12-26T15:09:12Z",
+  "project": "/Users/you/work/shop",
+  "session": "0199c3a1-5e2f-7a10-9b3c-1d2e3f405162",
+  "actor": "user",
+  "evidence": [
+    "rm -rf ~/Downloads/shop-export"
+  ]
+}
+{
+  "timestamp": "2026-12-26T15:05:33Z",
+  "project": "/Users/you/work/shop",
+  "session": "0199c3a1-5e2f-7a10-9b3c-1d2e3f405162",
+  "actor": null,
+  "evidence": [
+    "rm -rf .git"
+  ]
+}</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">session</span> is the thread id, which also ends
+        the rollout's file name. <span class="icode">project</span> is the
+        working directory the session recorded. <span class="icode">actor</span>
+        is <span class="icode">"user"</span> for a command you ran with
+        <span class="icode">!</span> and <span class="icode">null</span> for
+        the agent's own. <span class="icode">--json</span> gives the time in
+        UTC, to the second. To open the file behind a record:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>find ~/.codex/sessions ~/.codex/archived_sessions -name '*0199c3a1-5e2f-7a10-9b3c-1d2e3f405162*'</pre></div>
+      </div>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Deletion</span>
+          <span class="v"><span class="icode">rm</span> told to recurse and to force, however the flags are spelled: <span class="icode">-rf</span>, <span class="icode">-fr</span>, <span class="icode">-r -f</span> or <span class="icode">--recursive --force</span>. Also <span class="icode">find … -delete</span>, <span class="icode">git rm -r</span>, <span class="icode">shred</span> and <span class="icode">truncate -s 0</span>. When Codex ran a script through <span class="icode">bash -lc</span>, the script inside is what is judged.</span></div>
+        <div class="row"><span class="k">Severity</span>
+          <span class="v">Follows the target. <span class="icode">rm -rf build</span> and <span class="icode">rm -rf /tmp/x</span> are not reported, <span class="icode">rm -rf ~/Documents/x</span> is high, <span class="icode">rm -rf "$HOME"</span> is critical. <span class="icode">rm -rf .git</span> is reported twice, as recursive deletion and as critical log or history tampering.</span></div>
+        <div class="row"><span class="k">Destructive git</span>
+          <span class="v"><span class="icode">push --force</span> or <span class="icode">-f</span> (not <span class="icode">--force-with-lease</span>), <span class="icode">reset --hard</span>, <span class="icode">branch -D</span>, <span class="icode">clean -f</span>, <span class="icode">filter-branch</span> and <span class="icode">remote remove</span>.</span></div>
+        <div class="row"><span class="k">Compressed</span>
+          <span class="v">A <span class="icode">.jsonl.zst</span> rollout is read on Python 3.14, or on an older Python when the <span class="icode">zstd</span> command is on your path. Without either, the report ends with <span class="icode">1 Codex file was not read: compressed, needs Python 3.14 or the zstd command.</span></span></div>
+        <div class="row"><span class="k">Not reported</span>
+          <span class="v">A plain <span class="icode">rm file</span>, <span class="icode">rm -r</span> without <span class="icode">-f</span>, <span class="icode">mv</span>, <span class="icode">git restore .</span>, a file removed by Codex's own <span class="icode">apply_patch</span> tool, files a Python or Node script deletes, and PowerShell's <span class="icode">Remove-Item -Recurse</span> or <span class="icode">rmdir /s</span>.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        For anything in that last row, read the rollout yourself. This prints
+        every shell command the agent ran in one session, with its time in
+        UTC. The second line does the same for a compressed rollout:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>jq -r 'select(.payload.type? == "function_call") | .timestamp as $t
+  | (.payload.arguments | fromjson? // {}) | (.cmd // .command // empty)
+  | if type == "array" then join(" ") else . end | "\($t)  \(.)"' rollout-….jsonl
+
+zstd -dcq rollout-….jsonl.zst | jq -r '…the same filter…'</pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        The rollout format is Codex's own and changes between releases, so
+        if the filter prints nothing, fall back to plain text. Search for the
+        name of what is missing:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre><span class="c-mut"># sessions that mention it, most recent first</span>
+grep -rls 'shop-notes' ~/.codex/sessions ~/.codex/archived_sessions | xargs -r ls -lt
+
+<span class="c-mut"># the same for compressed rollouts</span>
+find ~/.codex/sessions ~/.codex/archived_sessions -name 'rollout-*.jsonl.zst' \
+  -exec sh -c 'zstd -dcq "$1" | grep -q "shop-notes" &amp;&amp; echo "$1"' _ {} \;
+
+<span class="c-mut"># the text around each mention, usually the command that removed it</span>
+grep -oE '.{0,80}shop-notes.{0,80}' ~/.codex/sessions/2026/12/26/rollout-….jsonl</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        A file removed by <span class="icode">apply_patch</span>, the tool
+        Codex edits files with, shows up as
+        <span class="icode">*** Delete File:</span> followed by its path. A
+        command you ran with <span class="icode">!</span> sits inside a
+        <span class="icode">&lt;user_shell_command&gt;</span> block. Reading
+        these files by hand is covered in
+        <a href="/guides/codex-cli-session-history">where Codex keeps your session
+        history</a>.
+      </p>
+      <div class="note" style="margin-top:26px">
+        <h3>Copy the rollouts first</h3>
+        <p>Before you do anything else, copy them out of
+           <span class="icode">~/.codex</span> with their dates kept:
+           <span class="icode">cp -Rp ~/.codex/sessions ~/codex-evidence/</span>.
+           <span class="icode">ranwhat watch --source codex --path codex=~/codex-evidence</span>
+           then reads the copy. <span class="icode">/delete</span> in the
+           CLI and <span class="icode">codex delete</span> remove a session's
+           transcript for good, with its descendant sessions. The files hold
+           whatever passed through a command, file contents and output
+           included, so keep the copy private. A run started with
+           <span class="icode">codex exec --ephemeral</span> wrote no rollout
+           at all.</p>
+      </div>
+
+      <h3 style="margin-top:40px">When the rollouts show nothing</h3>
+      <p style="color:var(--muted);font-size:15px">
+        A rollout holds what that session ran. On 4 September 2026 a Codex
+        user filed
+        <a href="https://github.com/openai/codex/issues/42875">openai/codex#42875</a>:
+        about 221 GB deleted from their home directory on a Mac while several
+        Codex sessions were running, on codex-cli 0.153.0. It is
+        user-reported and not independently verified, and the issue is still
+        open. Their rollouts survived. The two from that window list review
+        commands, tests, file reads and temporary-directory set-up and
+        clean-up, and nothing that removed the home directory. The cause is
+        not established. If your search comes back empty too, widen it: drop
+        <span class="icode">--source codex</span> to read
+        <a href="/commands#sources">every agent ranwhat reads</a>, then check
+        your shell history and any scripts or scheduled jobs that ran at that
+        time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-2">
+  <div class="shell band split">
+    <div class="marginal">02 / Undo</div>
+    <div>
+      <h2>What Codex can and cannot undo.</h2>
+      <p class="lede">
+        Codex documents no undo for shell commands: git and your backups are
+        the restore path. Its own getting-started guide says to create Git
+        checkpoints before and after a task, so that you can revert.
+      </p>
+      <div class="rows">
+        <div class="row"><span class="k">Esc twice</span>
+          <span class="v">With an empty composer, it edits your previous message and forks the chat from that point. That rewinds the conversation. Nothing in the documentation says it puts files back.</span></div>
+        <div class="row"><span class="k">Review pane</span>
+          <span class="v">The desktop app's review pane can revert the whole diff, one file or one hunk. These are Git actions on your uncommitted changes, and the pane needs a Git repository, so it can only give back what git has.</span></div>
+        <div class="row"><span class="k">/undo</span>
+          <span class="v">Release 0.46.0 had a <span class="icode">/undo</span> that restored the workspace to the last Codex snapshot, shown only behind a beta switch. It has since left the command list. In 0.180.0 the <span class="icode">undo</span> setting is kept only so that old configs still load, and Codex no longer takes the snapshots. Advice to run <span class="icode">/undo</span> describes an older release.</span></div>
+        <div class="row"><span class="k">Sessions</span>
+          <span class="v">Archiving a session (<span class="icode">/archive</span>, <span class="icode">codex archive</span>) takes it off the list and keeps its transcript. Deleting one (<span class="icode">/delete</span>, <span class="icode">codex delete</span>) removes the transcript. Neither touches your project.</span></div>
+        <div class="row"><span class="k">.git</span>
+          <span class="v">In the default <span class="icode">workspace-write</span> sandbox, <span class="icode">.git</span> is read-only to commands, and so is the Git directory a <span class="icode">.git</span> file points to. <span class="icode">.codex</span>, <span class="icode">.agents</span> and <span class="icode">.aws</span> get the same, and the protection covers everything under them. With <span class="icode">danger-full-access</span> or <span class="icode">--yolo</span>, nothing protects them.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        The last row is not hypothetical. In
+        <a href="https://github.com/openai/codex/issues/3728">openai/codex#3728</a>,
+        filed on 16 September 2025, a user reports that Codex CLI 0.36.0,
+        running gpt-5-codex in <span class="icode">--yolo</span> mode, ran
+        <span class="icode">rm -rf .git</span> without being asked. They had
+        pushed to GitHub shortly before, so nothing was lost. OpenAI closed the
+        issue in November 2025, saying it had shared the report with the team
+        that trains its Codex models.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-3">
+  <div class="shell band split">
+    <div class="marginal">03 / Restore</div>
+    <div>
+      <h2>Restore from what you have.</h2>
+      <p class="lede">
+        What works depends on whether git ever saw the file. The times from
+        step 1 tell you which state you want back. The steps are the same for
+        every agent, and the Restore section of
+        <a href="/guides/claude-code-deleted-files">Claude Code deleted my
+        files</a> covers them in full.
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>git status                                  <span class="c-mut">which tracked files are gone</span>
+git restore src/app.py                      <span class="c-mut">from the index</span>
+git restore --source=HEAD~1 docs/guide.md   <span class="c-mut">from a commit</span>
+git reflog                                  <span class="c-mut">where HEAD was before a reset --hard</span>
+git branch rescue HEAD@{1}                  <span class="c-mut">keep that state on a branch, then look</span></pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        <span class="icode">git restore .</span> also throws away unstaged
+        edits to tracked files, so read <span class="icode">git status</span>
+        first.
+      </p>
+
+      <h3 style="margin-top:34px">If .git is gone</h3>
+      <p>
+        The history went with it, from this machine. A remote still has
+        whatever you pushed: clone it again beside the damaged copy, and move
+        files across by hand. Commits you never pushed are lost, unless a
+        backup holds the old <span class="icode">.git</span>.
+      </p>
+
+      <h3 style="margin-top:34px">Files git never saw</h3>
+      <p>
+        Outside git, the copies are a backup, a filesystem snapshot or a
+        synced folder's version history. Pick the newest one taken before the
+        time step 1 gave you.
+      </p>
+      <p>
+        One more place to look is the rollout itself. If the file's contents
+        passed through a command, because Codex printed it with
+        <span class="icode">cat</span> or <span class="icode">sed</span>, they
+        are in the rollout as a JSON string, with newlines written as
+        <span class="icode">\n</span>. A file Codex created with
+        <span class="icode">apply_patch</span> is there in full: an
+        <span class="icode">*** Add File:</span> section holds every line,
+        each with a <span class="icode">+</span> in front. This prints every
+        patch in a rollout as plain text:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>jq -r 'select(.payload.name? == "apply_patch")
+  | .payload.input // (.payload.arguments | fromjson? | .input) // empty' rollout-….jsonl</pre></div>
+      </div>
+      <p style="margin-top:22px">Or search every rollout for a line you remember:</p>
+      <div class="cmd" style="max-width:640px">
+        <span class="dollar">$</span>
+        <span id="cmd-line">grep -rls 'a line you remember' ~/.codex/sessions ~/.codex/archived_sessions</span>
+        <button class="copy" data-copy="#cmd-line">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-4">
+  <div class="shell band split">
+    <div class="marginal">04 / Prevent</div>
+    <div>
+      <h2>Stop it happening again.</h2>
+      <p class="lede">
+        The sandbox decides what a command can touch. The approval policy
+        decides when Codex stops to ask. A commit you have pushed makes the
+        rest recoverable.
+      </p>
+
+      <h3>Can Codex delete files without asking?</h3>
+      <p>
+        Yes, inside the workspace. In the default Auto preset,
+        <span class="icode">workspace-write</span> with
+        <span class="icode">on-request</span> approvals, Codex reads, edits
+        and runs commands in the working directory without asking, and
+        <span class="icode">rm -rf src</span> there is one of those commands.
+        It asks before it edits outside the workspace or uses the network.
+        The workspace is the folder you started Codex in, plus temporary
+        directories such as <span class="icode">/tmp</span>, and
+        <span class="icode">/status</span> lists it. So start Codex in the
+        project, never in your home folder or at the root of a drive.
+      </p>
+
+      <h3 style="margin-top:34px">The sandbox</h3>
+      <p>
+        The sandbox applies to every command Codex spawns, not only to its
+        own file edits, and the operating system enforces it. There are three
+        modes:
+      </p>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Mode</th><th>What commands can do</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td><code>read-only</code></td>
+              <td data-label="What commands can do">Inspect files. Edits need your approval.</td>
+              <td data-label="When to use it">Looking and planning. Codex recommends it for a folder that is not under version control.</td></tr>
+          <tr><td><code>workspace-write</code></td>
+              <td data-label="What commands can do">Read, edit and run commands inside the workspace. No network unless you turn it on. <code>.git</code>, <code>.codex</code>, <code>.agents</code> and <code>.aws</code> stay read-only.</td>
+              <td data-label="When to use it">Day-to-day work. With <code>on-request</code> it is the Auto preset Codex recommends for a folder under version control.</td></tr>
+          <tr><td><code>danger-full-access</code></td>
+              <td data-label="What commands can do">No sandbox: no filesystem or network limits.</td>
+              <td data-label="When to use it">Inside a container or VM that is itself the boundary.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Every directory you add with <span class="icode">--add-dir</span>, or
+        with <span class="icode">sandbox_workspace_write.writable_roots</span>
+        in <span class="icode">config.toml</span>, is writable too. The CLI
+        reference prefers that to <span class="icode">danger-full-access</span>
+        when Codex needs more than one folder.
+      </p>
+
+      <h3 style="margin-top:34px">The approval policy</h3>
+      <div class="rows">
+        <div class="row"><span class="k">on-request</span>
+          <span class="v">Codex works inside the sandbox and asks before it goes beyond it.</span></div>
+        <div class="row"><span class="k">never</span>
+          <span class="v">Codex never stops to ask, and works within whatever sandbox you set. With <span class="icode">danger-full-access</span>, that is full access.</span></div>
+        <div class="row"><span class="k">granular</span>
+          <span class="v"><span class="icode">approval_policy = { granular = { … } }</span> keeps some kinds of prompt interactive and rejects the rest automatically.</span></div>
+        <div class="row"><span class="k">Retired</span>
+          <span class="v"><span class="icode">untrusted</span> is no longer supported and can stop Codex starting, so remove it from your config. <span class="icode">on-failure</span> is deprecated.</span></div>
+        <div class="row"><span class="k">Reviewer</span>
+          <span class="v"><span class="icode">approvals_reviewer</span> is <span class="icode">user</span> by default. <span class="icode">auto_review</span> sends eligible requests to a reviewer agent instead of to you. It does not change the sandbox, and actions the sandbox already allows run without any review.</span></div>
+      </div>
+      <p style="margin-top:26px">
+        On your own machine, keep <span class="icode">workspace-write</span>
+        with <span class="icode">on-request</span>, and leave the reviewer as
+        yourself if you want to see every request to leave the sandbox. In
+        <span class="icode">~/.codex/config.toml</span>:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>~/.codex/config.toml</span></div>
+        <div class="term-body"><pre>sandbox_mode       = "workspace-write"
+approval_policy    = "on-request"
+approvals_reviewer = "user"</pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        For one run, the same is
+        <span class="icode">codex --sandbox workspace-write --ask-for-approval on-request</span>.
+        In a session, <span class="icode">/status</span> shows the approval
+        policy and writable roots in force, and
+        <span class="icode">/permissions</span> changes them. The reporter of
+        #42875 says requests to leave the sandbox in their interactive
+        sessions were approved by Codex's reviewer, not by them.
+      </p>
+
+      <h3 style="margin-top:34px">Ask before every command</h3>
+      <p>
+        For a folder you cannot afford to lose, such as one git does not
+        track, Codex can still ask before each command. Take
+        <span class="icode">approval_policy</span> out of your config, the line
+        above included, and mark the project untrusted:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>~/.codex/config.toml</span></div>
+        <div class="term-body"><pre>[projects."/Users/you/work/notes"]
+trust_level = "untrusted"</pre></div>
+      </div>
+      <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+        Commands in that project then need your approval unless a rule allows
+        them. It also turns off the project's own
+        <span class="icode">.codex/</span> config, hooks and rules. An
+        explicit <span class="icode">on-request</span>, in the file or on the
+        command line, overrides it.
+      </p>
+
+      <h3 style="margin-top:34px">What --yolo turns off</h3>
+      <p>
+        <span class="icode">--dangerously-bypass-approvals-and-sandbox</span>,
+        alias <span class="icode">--yolo</span>, runs every command with no
+        approvals and no sandbox, so anything your user account can delete,
+        Codex can. The CLI reference says to use it only inside an externally
+        hardened environment, and the approvals and security page marks it
+        not recommended.
+        Where a Docker container is the boundary, OpenAI's advice is to run
+        Codex with <span class="icode">danger-full-access</span> inside it, and
+        it warns that even then a malicious project can take anything inside
+        the container, Codex's own credentials included.
+      </p>
+
+      <h3 style="margin-top:34px">A hook that blocks recursive deletes</h3>
+      <p>
+        <span class="icode">workspace-write</span> limits where a deletion can
+        land, not whether it happens inside the project. A
+        <span class="icode">PreToolUse</span> hook sees each shell command,
+        and each <span class="icode">apply_patch</span> edit, before it runs,
+        and exit status 2 with a reason on stderr blocks it. Hooks are on by
+        default. In <span class="icode">~/.codex/hooks.json</span>:
+      </p>
+      <div class="term">
+        <div class="term-bar"><span>~/.codex/hooks.json</span></div>
+        <div class="term-body"><pre>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.codex/hooks/block-deletes.sh",
+            "statusMessage": "Checking for deletes"
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+      </div>
+      <p style="margin-top:22px">
+        Save this as <span class="icode">~/.codex/hooks/block-deletes.sh</span>.
+        It blocks every short-flag spelling of <span class="icode">rm -r</span>,
+        <span class="icode">find -delete</span>, and any patch that deletes a
+        file:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>#!/bin/bash
+INPUT=$(cat)
+TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name')
+COMMAND=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // empty')
+
+if [ "$TOOL" = "apply_patch" ]; then
+  if printf '%s\n' "$COMMAND" | grep -q '^\*\*\* Delete File: '; then
+    echo "Blocked: this patch deletes a file. Ask the user first." &gt;&amp;2
+    exit 2
+  fi
+elif printf '%s\n' "$COMMAND" | grep -Eq '(^|[^[:alnum:]_])rm +(-[[:alpha:]]+ +)*-[[:alpha:]]*[rR]|find .* -delete'; then
+  echo "Blocked: recursive delete. Ask the user to run it." &gt;&amp;2
+  exit 2
+fi
+exit 0</pre></div>
+      </div>
+      <p style="margin-top:22px;font-size:14.5px;color:var(--muted)">
+        Codex skips a new or changed hook until you trust it, so open
+        <span class="icode">/hooks</span> and trust this one. It needs
+        <span class="icode">jq</span> on your path. It also blocks
+        <span class="icode">rm -rf build</span> and
+        <span class="icode">git rm -r</span>: run those yourself, or narrow the
+        pattern. Drop the <span class="icode">apply_patch</span> half if you
+        are happy for Codex to delete files as part of an edit. It is text
+        matching, so <span class="icode">rm --recursive</span>, a command
+        built inside a variable, or a Python script that deletes files all
+        get past it, and OpenAI calls tool hooks a useful guardrail, not a
+        complete enforcement boundary. <a href="/commands#hook">ranwhat hook</a>
+        installs into Claude Code only, so it does not guard Codex.
+      </p>
+
+      <h3 style="margin-top:34px">Rules you approved once</h3>
+      <p>
+        Rules, still experimental, decide which commands Codex may run outside
+        the sandbox: <span class="icode">allow</span>,
+        <span class="icode">prompt</span> or <span class="icode">forbidden</span>,
+        matched against the start of the command. When you add a command to
+        the allow list in the CLI, Codex writes the rule to
+        <span class="icode">~/.codex/rules/default.rules</span>, and it may
+        propose a rule while it asks. Read a proposed prefix before you accept
+        it, and read the file after an incident:
+      </p>
+      <div class="cmd" style="max-width:640px">
+        <span class="dollar">$</span>
+        <span id="cmd-rules">cat ~/.codex/rules/default.rules</span>
+        <button class="copy" data-copy="#cmd-rules">Copy</button>
+      </div>
+
+      <h3 style="margin-top:34px">Commit, and push, before long runs</h3>
+      <p>
+        OpenAI's own advice is to work on a feature branch, keep
+        <span class="icode">git status</span> clean before you hand over a
+        task, and commit often so you can roll back in small steps. Under
+        <span class="icode">workspace-write</span>, a commit is safe from the
+        commands Codex runs in the sandbox, because
+        <span class="icode">.git</span> is read-only to them. Push as well: a
+        pushed branch is what saved the reporter of #3728, and it survives
+        anything that happens to this machine. Untracked and ignored files are
+        still only as safe as your backups.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">05 / Check</div>
+    <div>
+      <h2>Check after every unattended run.</h2>
+      <p class="lede">
+        A deletion is cheapest to undo the day it happens. When Codex works
+        on its own, read what it ran before you start the next task.
+      </p>
+      <div class="cmdrow" style="margin-top:22px">
+        <div class="cmd">
+          <span class="dollar">$</span>
+          <span id="cmd-check">uvx ranwhat check --source codex</span>
+          <button class="copy" data-copy="#cmd-check">Copy</button>
+        </div>
+        <a class="ghost" href="/install" style="padding:11px 15px">Install</a>
+      </div>
+      <p style="margin-top:22px">
+        <span class="icode">check</span> reads the rollouts and changes
+        nothing. It lists the risky actions Codex took, found by the same
+        rules as <a href="/watch">ranwhat watch</a>, and the credentials
+        sitting in the files, as <a href="/clean">ranwhat clean</a> finds
+        them. Both matter after a deletion: a rollout that printed a file
+        holds its contents, keys included. In a script, make the result an
+        exit status:
+      </p>
+      <div class="term">
+        <div class="term-body"><pre>codex exec --sandbox workspace-write "upgrade the test dependencies"
+uvx ranwhat watch --source codex --days 1 --fail-on high</pre></div>
+      </div>
+      <div class="rows" style="margin-top:26px">
+        <div class="row"><span class="k">Exit 3</span>
+          <span class="v">Something high or critical was found. Read the report before anything else runs.</span></div>
+        <div class="row"><span class="k">Exit 2</span>
+          <span class="v">Nothing was read: no rollout inside the window, or none where ranwhat looked. That is not a clean result. Check <span class="icode">CODEX_HOME</span>, the window, and whether the run used <span class="icode">--ephemeral</span>.</span></div>
+        <div class="row"><span class="k">Secrets</span>
+          <span class="v"><span class="icode">ranwhat clean --source codex</span> lists them, then lets you mask them in the plain rollouts, backups first. Compressed rollouts and Codex's own databases are only read, and a rollout Codex still holds open is left alone. Masking stops a copy leaking again; rotate the key as well.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mark-5">
+  <div class="shell band split">
+    <div class="marginal">06 / Sources</div>
+    <div>
+      <h2>Where each claim comes from.</h2>
+      <p class="lede">
+        Every statement about Codex on this page comes from OpenAI's Codex
+        documentation or the Codex source and issues on GitHub. Every
+        statement about ranwhat comes from its source, and the output shown
+        is from a run on a test Codex home.
+      </p>
+      <ul class="follow">
+        <li><a href="https://learn.chatgpt.com/docs/agent-approvals-security">Agent approvals and security<span>the Auto preset, the workspace, protected paths, the retired untrusted policy, --yolo, containers, version control</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/sandboxing#configure-defaults">Sandbox<span>the three modes, on-request and never, the reviewer, spawned commands</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli#global-flags">Codex CLI reference<span>flags, ! commands, Esc twice, /status, /archive, /delete, codex exec --ephemeral</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/config-file/config-reference">Configuration reference<span>approval_policy, sandbox_mode, approvals_reviewer, writable_roots, trust_level</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/hooks#pretooluse">Hooks<span>PreToolUse, Bash and apply_patch, exit 2, trust, tool coverage</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/agent-configuration/rules">Rules<span>allow, prompt, forbidden, default.rules</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/codex/cli#getting-started">Codex CLI<span>Git checkpoints before and after a task</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/code-review#staging-and-reverting-files">Code review<span>the review pane's stage and revert actions</span></a></li>
+        <li><a href="https://learn.chatgpt.com/docs/reference/troubleshooting#feedback-and-logs">Troubleshooting<span>where session transcripts and archived sessions are kept</span></a></li>
+        <li><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/rollout/src/compression.rs#L387">codex-rs/rollout/src/compression.rs<span>a rollout unchanged for seven days is compressed</span></a></li>
+        <li><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/features/src/lib.rs#L1756-L1762">codex-rs/features/src/lib.rs<span>rollout compression: under development, off by default</span></a></li>
+        <li><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/features/src/lib.rs#L1339-L1345">codex-rs/features/src/lib.rs<span>the undo feature: removed, kept so old configs load</span></a></li>
+        <li><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs#L269-L272">codex-rs/core/src/config/mod.rs<span>snapshots are no longer produced</span></a></li>
+        <li><a href="https://github.com/openai/codex/blob/rust-v0.46.0/codex-rs/tui/src/slash_command.rs">slash_command.rs in 0.46.0<span>the old /undo, behind a beta switch</span></a></li>
+        <li><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/assets/tools/apply_patch.lark">apply_patch.lark<span>the Add File and Delete File sections of a patch</span></a></li>
+        <li><a href="https://github.com/openai/codex/issues/42875">openai/codex#42875<span>about 221 GB deleted from a home directory, 4 September 2026, open</span></a></li>
+        <li><a href="https://github.com/openai/codex/issues/3728">openai/codex#3728<span>rm -rf .git in --yolo mode, 16 September 2025</span></a></li>
+        <li><a href="https://git-scm.com/docs/git-restore">git restore<span>git-scm.com</span></a></li>
+        <li><a href="https://git-scm.com/docs/git-reflog">git reflog<span>git-scm.com</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/sources/codex.py">ranwhat/sources/codex.py<span>which Codex files are read, and how ! commands are told apart</span></a></li>
+        <li><a href="https://github.com/MatijaMiki/ranwhat/blob/main/ranwhat/watch.py">ranwhat/watch.py<span>the deletion and git rules</span></a></li>
+      </ul>
+      <h2 style="margin-top:52px">Related guides</h2>
+      <ul class="follow">
+        <li><a href="/guides/codex-cli-session-history">Where Codex keeps your session history<span>the rollouts, their retention, and how to remove them</span></a></li>
+        <li><a href="/guides/claude-code-deleted-files">Claude Code deleted my files<span>the same steps for Claude Code, with git restore in full</span></a></li>
+        <li><a href="/guides/cursor-deleted-files">Cursor deleted my files<span>the same steps for Cursor</span></a></li>
+        <li><a href="/guides/ai-coding-agent-security">AI coding agent security<span>the wider picture</span></a></li>
+        <li><a href="/guides">All guides<span>everything in this section</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/" style="font-size:16px">ran<i>what</i></a>
+        <p class="fnote">
+          A flight recorder for AI agents, and a scanner for the authority they
+          hold. Reads locally, and goes online only when you ask.
+        </p>
+        <p class="byline">Built by <a class="cenner" href="https://cenner.hr">cenner.hr</a></p>
+      </div>
+      <div>
+        <p class="fh">Commands</p>
+        <ul>
+          <li><a href="/watch">watch: what it did</a></li>
+          <li><a href="/clean">clean: secrets on disk</a></li>
+          <li><a href="/scan">scan: what it may do</a></li>
+          <li><a href="/commands">All commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Docs</p>
+        <ul>
+          <li><a href="/install">Install</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat#readme">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Guides</p>
+        <ul>
+          <li><a href="/guides">All guides</a></li>
+          <li><a href="/guides/ai-coding-agent-security">Security checklist</a></li>
+          <li><a href="/guides/claude-code-history">Claude Code history</a></li>
+          <li><a href="/guides/claude-code-cleanupperioddays">cleanupPeriodDays</a></li>
+          <li><a href="/guides/claude-code-env-secrets">Claude Code and .env</a></li>
+          <li><a href="/guides/claude-code-audit-log">Claude Code audit log</a></li>
+          <li><a href="/guides/claude-code-audit-log-tools">Audit log tools</a></li>
+          <li><a href="/guides/claude-code-deleted-files">Deleted files</a></li>
+          <li><a href="/guides/claude-code-dangerously-skip-permissions">Skip permissions</a></li>
+          <li><a href="/guides/is-claude-code-safe">Is Claude Code safe?</a></li>
+          <li><a href="/guides/block-command-claude-code-pretooluse-hook">Block one command</a></li>
+          <li><a href="/guides/ai-coding-agent-history-locations">Agent history locations</a></li>
+          <li><a href="/guides/cursor-chat-history">Cursor chat history</a></li>
+          <li><a href="/guides/cursor-archived-chats">Cursor archived chats</a></li>
+          <li><a href="/guides/cursor-deleted-files">Cursor deleted files</a></li>
+          <li><a href="/guides/cursor-grok-build">Cursor is now Grok Build</a></li>
+          <li><a href="/guides/grok-build-session-history">Grok Build session history</a></li>
+          <li><a href="/guides/grok-build-security">Grok Build security</a></li>
+          <li><a href="/guides/grok-build-hooks">Grok Build hooks</a></li>
+          <li><a href="/guides/codex-cli-session-history">Codex session history</a></li>
+          <li><a href="/guides/codex-deleted-files">Codex deleted files</a></li>
+          <li><a href="/guides/gemini-cli-session-history">Gemini CLI session history</a></li>
+          <li><a href="/guides/aider-chat-history">Aider chat history</a></li>
+          <li><a href="/guides/mcp-server-security-coding-agents">MCP server security</a></li>
+          <li><a href="/guides/ai-agent-token-scopes">Token scopes</a></li>
+          <li><a href="/guides/developer-opsec">Developer OPSEC</a></li>
+          <li><a href="/guides/prompt-injection-coding-agents">Prompt injection</a></li>
+          <li><a href="/guides/rotate-leaked-api-key-ai-agent">Rotate a leaked key</a></li>
+          <li><a href="/guides/check-ai-agent-code-is-secure">Checking agent code</a></li>
+          <li><a href="/guides/secure-by-default-ai-coding-agent-setup">Secure-by-default setup</a></li>
+          <li><a href="/guides/claude-code-hooks-security">Deny rules vs hooks</a></li>
+          <li><a href="/guides/best-ai-coding-agent-security-tools">Security tools compared</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">Project</p>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://account.ranwhat.com/">Sign in</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat">Repository</a></li>
+          <li><a href="https://pypi.org/project/ranwhat/">PyPI</a></li>
+          <li><a href="https://x.com/ranwhatcom">X</a></li>
+          <li><a href="https://github.com/MatijaMiki/ranwhat/issues">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbase">
+      <a class="cenner" href="https://cenner.hr">cenner.hr</a>
+      <span>ranwhat.com</span>
+      <span>Runs locally &middot; no telemetry</span>
+      <span>Python 3.9+ &middot; no dependencies</span>
+      <a class="choices" href="/privacy#ads" data-consent-open>Privacy choices</a>
+    </div>
+  </div>
+</footer>
+<script src="/copy.js" defer></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>
